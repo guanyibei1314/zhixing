@@ -48,4 +48,8 @@
 
 ## 许可
 
-还没有选择许可证，默认保留所有权利。
+- 硬件设计（CAD、KiCad、制板文件）：[CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt)。分发改动后的设计，或按它制造的产品时，要按同一许可证提供完整的设计源文件。
+- 脚本和代码：[Apache-2.0](LICENSES/Apache-2.0.txt)
+- 文档和图片：[CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+
+各路径对应的许可证、第三方内容和免责声明见 [NOTICE.md](NOTICE.md)。
