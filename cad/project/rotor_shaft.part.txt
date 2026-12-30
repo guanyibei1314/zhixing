@@ -11,10 +11,11 @@ part "转子轴" {
   // 后孔装磁环托架并减重
   sketch hollow_plan on xy(16 mm) { outline = circle(d: 11 mm) }
   hollow = cut(hollow_plan, depth: 6 mm)
-  // 前孔：与太阳轮相同的 17 齿内齿形，慢走丝线切割；齿顶圆 Ø9.875 H7 定心，齿侧间隙 0.02 用固持胶填满
+  // 前孔：17 齿内齿形，慢走丝线切割；大径 Ø9.875 H7 定心（画到公差中值 9.8825），齿侧间隙 0.02 用固持胶填满
+  // why: 小径放大到 Ø8.05，滚齿留下的齿根过渡曲线在 r4.0 以下，按齿形等距偏移会插不进去
   sketch pinion_bore_plan on xy(25.7 mm) {
-    profile = gear(17, module: 0.5 mm, shift: 0.4, backlash: 0.02 mm, arcs: true) & circle(d: 9.875 mm)
-    outline = offset(profile, 0.01 mm)
+    profile = gear(17, module: 0.5 mm, shift: 0.4, backlash: 0.02 mm, arcs: true)
+    outline = offset(profile, 0.01 mm) & circle(d: 9.8825 mm) + circle(d: 8.05 mm)
   }
   pinion_bore = cut(pinion_bore_plan, depth: 10 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

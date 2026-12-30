@@ -6,7 +6,7 @@ Source Location: https://github.com/guanyibei1314/zhixing
 
 | 内容 | 路径 | 许可证 |
 | --- | --- | --- |
-| 硬件设计 | `cad/`；`electronics/kicad/`、`electronics/fab_REVIEW_ONLY/`、`electronics/knee_drive_schematic.pdf` | CERN-OHL-S-2.0 |
+| 硬件设计 | `cad/`；`manufacturing/`；`electronics/kicad/`、`electronics/fab_REVIEW_ONLY/`、`electronics/knee_drive_schematic.pdf` | CERN-OHL-S-2.0 |
 | 脚本和代码 | `calc/`、`fea/`、`verify/`、`reviews/`、`electronics/checks/` 里的脚本及其数据文件；`electronics/viewer/index.html` | Apache-2.0 |
 | 文档和图片 | `README.md`、`NOTICE.md`、`docs/`、其余所有 `.md` 文件、`electronics/images/`、`electronics/viewer/img/`、`electronics/*.rpt` | CC-BY-4.0 |
 

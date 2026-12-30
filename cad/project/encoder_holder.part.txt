@@ -1,11 +1,12 @@
 partdown 3
 part "磁环托架" {
   // 非磁铝合金；尾柄 Ø11 粘入转子轴孔；端面顶住后轴承内圈，挡住转子向前窜
+  // why: 环槽深 0.6，轴承宽度和轴长取极限时轴端也碰不到槽底，托架总能压住轴承内圈
   material "6061-T6"
   color "#c9ced3"
   made by turn
   sketch half on xz {
-    outline = polygon([[4 mm, 7.8 mm], [9 mm, 7.8 mm], [9 mm, 9.8 mm], [9.8 mm, 9.8 mm], [9.8 mm, 11 mm], [8.6 mm, 11 mm], [8.6 mm, 10.6 mm], [5.5 mm, 10.6 mm], [5.5 mm, 14 mm], [4 mm, 14 mm]])
+    outline = polygon([[4 mm, 7.8 mm], [9 mm, 7.8 mm], [9 mm, 9.8 mm], [9.8 mm, 9.8 mm], [9.8 mm, 11 mm], [8.6 mm, 11 mm], [8.6 mm, 10.4 mm], [5.5 mm, 10.4 mm], [5.5 mm, 14 mm], [4 mm, 14 mm]])
   }
   body = revolve(half, axis: y)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
