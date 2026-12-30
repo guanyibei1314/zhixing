@@ -1,0 +1,14 @@
+partdown 3
+part "导热绝缘垫" {
+  // BERGQUIST GAP PAD TGP HC5000，自由厚 1.016 mm（±10%），图示为压缩到 0.67 的状态
+  // why: 0.508 的垫压缩余量小于公差累积；1.016 的垫压缩 10–61%
+  material "Thermal pad" (density: 3200 kg/m3)
+  color "#c9a0b8"
+  bought
+  designation "BERGQUIST GAP PAD TGP HC5000 1.016 mm"
+  mass 0.32 g
+  param half: count = 0 in 0..2 "相位"
+  sketch plan on xy(3.88 mm) { outline = turn(rect(7.4 mm, 13.4 mm, center: [25 mm, -0.5 mm]), half * -90 deg) }
+  pad = extrude(plan, 0.67 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

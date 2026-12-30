@@ -1,0 +1,17 @@
+partdown 3
+part "母线电容" {
+  // 1210 贴片陶瓷电容 100 V，高 2.3，围着三相功率级
+  material "MLCC" (density: 5500 kg/m3)
+  color "#b79a6b"
+  bought
+  designation "MLCC 1210 100 V"
+  // 39 只，位置取自布线文件；另有 2 只（C28、C29）在电机侧，画在电路板上
+  let flat = [[-17.9 mm, 1.25 mm], [17.9 mm, -1.25 mm], [17.9 mm, -4.5 mm], [17.9 mm, -7.75 mm], [24.2 mm, -10.35 mm], [24.2 mm, -13.6 mm], [-17.9 mm, 4.5 mm], [24.2 mm, 9.0 mm], [24.2 mm, 12.25 mm], [-17.9 mm, 7.75 mm], [-24.2 mm, 10.35 mm], [-24.2 mm, 13.6 mm], [-24.2 mm, -9.0 mm], [-15.5 mm, -17.0 mm], [-20.5 mm, -17.0 mm], [-12.5 mm, -13.0 mm], [-6.5 mm, 4.0 mm], [-11.5 mm, 4.0 mm], [-6.5 mm, -3.0 mm], [-24.2 mm, -12.25 mm], [-1.5 mm, 0.0 mm], [3.5 mm, -3.0 mm], [3.5 mm, 9.0 mm], [-1.5 mm, 9.0 mm]]
+  let upright = [[-7.75 mm, -17.9 mm], [-10.35 mm, -24.2 mm], [-13.6 mm, -24.2 mm], [9.0 mm, -24.2 mm], [12.25 mm, -24.2 mm], [-17.0 mm, -12.5 mm], [-17.5 mm, -21.5 mm], [-13.0 mm, -8.5 mm], [-8.0 mm, 8.5 mm], [-8.0 mm, -7.5 mm], [-18.5 mm, 20.5 mm], [1.5 mm, 4.5 mm], [2.0 mm, 13.5 mm], [-1.25 mm, -17.9 mm], [-4.5 mm, -17.9 mm]]
+  sketch plan on xy(2.9 mm) {
+    row_a = repeat(rect(3.2 mm, 2.5 mm), at: flat)
+    row_b = repeat(rect(2.5 mm, 3.2 mm), at: upright)
+  }
+  caps = extrude(plan, 2.3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

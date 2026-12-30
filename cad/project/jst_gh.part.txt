@@ -1,0 +1,14 @@
+partdown 3
+part "CAN FD 插座 JST GH 4 针" {
+  // rough: 外形简化
+  material "LCP" (density: 1500 kg/m3)
+  color "#f1efe6"
+  bought
+  designation "JST SM04B-GHS-TB"
+  mass 0.4 g
+  sketch plan on xy(0.95 mm) { outline = rect(8.5 mm, 4.4 mm, center: [0, 34 mm]) }
+  body = extrude(plan, 4.25 mm)
+  sketch mouth_plan on body.back { mouth = rect(6.6 mm, 2.6 mm, center: [0, 3.1 mm]) }
+  mouth = cut(mouth_plan, depth: 2.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

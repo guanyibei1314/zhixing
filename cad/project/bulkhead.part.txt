@@ -1,0 +1,81 @@
+partdown 3
+part "后隔板与轴承座" {
+  // 7075-T6 数控加工；轴承孔 Ø26 H7（ISO 286），一般公差 ISO 2768-mK
+  material "7075-T6"
+  color "#b9c0c7"
+  made by machine then coat
+  or made by machine, material "6061-T6"
+
+  param od = 80 mm in 76..90 mm "外径"
+  param web_t = 1.7 mm in 1.5..2.5 mm "腹板厚"
+
+  // 外圈，夹在后盖和机壳之间
+  sketch rim_plan on xy(10.3 mm) { outline = circle(d: od) - circle(d: 66.4 mm) }
+  rim = extrude(rim_plan, 2.5 mm)
+  // 后盖止口 Ø77.4 e8（ISO 286）
+  sketch lip_plan on xy(8.6 mm) { outline = circle(d: 77.3 mm) - circle(d: 74 mm) - repeat(circle(d: 6 mm), at: ring(center: [0, 0], d: 73.8 mm, count: 6)) - rect(18.4 mm, 8 mm, center: [0, 37 mm]) }
+  lip = extrude(lip_plan, 1.9 mm)
+  // why: 后隔板只以外圈端面 s12.8 贴机壳；止口离铁心留 0.3，叠厚误差才不会把轴承座顶歪
+  // 定心止口 Ø75 h6（ISO 286）
+  sketch clamp_plan on xy(12.5 mm) { outline = circle(d: 75 mm) - circle(d: 70.6 mm) }
+  clamp_ring = extrude(clamp_plan, 3.4 mm)
+  // 腹板
+  sketch web_plan on xy(12.8 mm - web_t) { outline = circle(d: 70 mm) - circle(d: 24 mm) }
+  web = extrude(web_plan, web_t)
+  // 轴承座筒伸入转子内孔
+  sketch hub_plan on xy(10.3 mm) { outline = circle(d: 30 mm) - circle(d: 24 mm) }
+  hub = extrude(hub_plan, 13.3 mm)
+  let screw_at = [[-33 mm * sin(52 deg), 33 mm * cos(52 deg)], [-33 mm * sin(135 deg), 33 mm * cos(135 deg)], [-33 mm * sin(225 deg), 33 mm * cos(225 deg)], [-33 mm * sin(308 deg), 33 mm * cos(308 deg)]]
+  // 电路板支柱
+  sketch post_plan on xy(6.8 mm) { posts = repeat(circle(d: 6 mm), at: screw_at) }
+  posts = extrude(post_plan, 4.5 mm)
+  // 支柱与外圈之间的夹缝填实并倒 R1.5，Ø3 立铣刀能走到
+  sketch blend_plan on xy(10.3 mm) {
+    band = circle(r: 34.5 mm) - circle(r: 33.2 mm)
+    outline = round(band + repeat(circle(d: 6 mm), at: screw_at), 1.5 mm)
+  }
+  post_blend = extrude(blend_plan, 1 mm)
+  // 减重窗，同时走三相线
+  sketch window_plan on xy(10.3 mm) {
+    band = circle(d: 58 mm) - circle(d: 36 mm)
+    spokes = turn(spin(rect(70 mm, 4 mm), count: 4, step: 45 deg), 22.5 deg)
+    windows = round(band - spokes, 1.2 mm)
+  }
+  windows = cut(window_plan)
+  // 两只 61803 的座孔 Ø26 H7，中间留隔肩；后面开通，轴承才能从后面压入
+  sketch seat_front_plan on xy(23.6 mm) { seat = circle(d: 26 mm) }
+  seat_front = cut(seat_front_plan, depth: 5.2 mm)
+  sketch seat_rear_plan on xy(16 mm) { seat = circle(d: 26 mm) }
+  seat_rear = cut(seat_rear_plan, depth: 9 mm)
+  // 三相线从减重窗外缘的缺口穿过，正对板上焊孔
+  sketch wire_plan on xy(12.8 mm) {
+    left_way = slot(from: [-27 mm, 0], to: [-31 mm, 0], width: 3.6 mm)
+    low_way = slot(from: [0, -27 mm], to: [0, -31 mm], width: 3.6 mm)
+    right_way = slot(from: [27 mm, 0], to: [31 mm, 0], width: 3.6 mm)
+  }
+  wire_ways = cut(wire_plan, depth: 3 mm)
+  // 后侧测温头让位缺口，止口在此断开
+  sketch sensor_plan on xy(12.8 mm) { notch = rect(8 mm, 4 mm, center: [0, 36.5 mm]) }
+  sensor_notch = cut(sensor_plan, depth: 4 mm, from: -4 mm)
+  // 两只测温头的引线孔
+  sketch sensor_lead_plan on xy(12.8 mm) { way = slot(from: [-1.5 mm, 34 mm], to: [1.5 mm, 34 mm], width: 2 mm) }
+  sensor_way = cut(sensor_lead_plan, depth: 3 mm)
+  // 过线口两面倒圆，防止割破绝缘套管（无专门标准，按加工惯例）
+  wire_edges = fillet(edges(wire_ways + sensor_way, web.start + web.end), 0.5 mm)
+  // M2.5 螺纹（ISO 262），接后盖螺钉
+  board_taps = hole(posts.start, at: [[screw_at[0][0], -screw_at[0][1]], [screw_at[1][0], -screw_at[1][1]], [screw_at[2][0], -screw_at[2][1]], [screw_at[3][0], -screw_at[3][1]]], thread: "M2.5", depth: 6 mm)
+  // 定子螺钉 6×M2.5：Ø2.9 通孔（ISO 273），低头螺钉（ISO 14580）平底沉孔 Ø5
+  sketch recess_plan on xy(12.1 mm) { heads = repeat(circle(d: 5 mm), at: ring(center: [0, 0], d: 73.8 mm, count: 6)) }
+  recess = cut(recess_plan, depth: 4 mm)
+  sketch stator_hole_plan on xy(17 mm) { holes = repeat(circle(d: 2.9 mm), at: ring(center: [0, 0], d: 73.8 mm, count: 6)) }
+  stator_holes = cut(stator_hole_plan, depth: 6 mm)
+  // 止口上的孔向内开通，避免留下 0.15 mm 的薄皮
+  sketch slot_plan on xy(12.8 mm) { slots = spin(rect(2.6 mm, 2.9 mm, center: [35.6 mm, 0]), count: 6) }
+  stator_slots = cut(slot_plan, depth: 4 mm, from: -4 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stator_screw = spin(place(origin: [36.9 mm, 0, 12.1 mm], z: [0, 0, -1], x: [1, 0, 0]), count: 6, about: z)
+  frame seat_a = place(origin: [0, 0, 11 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_b = place(origin: [0, 0, 18.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame sleeves = spin(place(origin: [30.8 mm, 0, 8.8 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 3, step: -90 deg, about: z)
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "沉头螺钉" {
+  // 梅花槽沉头螺钉 ISO 14581，头型 ISO 7721；螺纹画成光杆
+  material "Alloy steel" (density: 7850 kg/m3)
+  color "#5b636b"
+  bought
+  designation "ISO 14581 M{d:mm} x {length:mm}"
+  param d = 2.5 mm in 2..6 mm "螺纹直径"
+  param length = 6 mm in 3..40 mm "长度"
+  param head_d = 4.7 mm in 3.8..12 mm "头部直径"
+  sketch half on xz {
+    outline = polygon([[0, 0], [head_d / 2, 0], [head_d / 2, -0.15 mm], [d / 2, -0.15 mm - (head_d - d) / 2], [d / 2, -length], [0, -length]])
+  }
+  body = revolve(half, axis: y)
+  sketch key_plan on xy { star = spin(circle(d: head_d * 0.17, center: [head_d * 0.17, 0]), count: 6) + circle(d: head_d * 0.36) }
+  socket = cut(key_plan, depth: 0.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

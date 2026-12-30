@@ -1,0 +1,57 @@
+partdown 3
+part "机壳" {
+  // 7075-T6 数控加工；基准 A = 后侧一次装夹的 Ø75 H7 与端面 s12.8、s33.2、s37；前侧 Ø69.2 h6 止口、端面 s39.2 与 s41.4 第二次装夹，对 A 同轴 Ø0.03（ISO 286、ISO 1101），一般公差 ISO 2768-m
+  material "7075-T6"
+  color "#d5d9dd"
+  made by machine then coat
+  or made by machine, material "6061-T6"
+
+  param od = 80 mm in 76..90 mm "外径"
+  param bore = 75 mm in 70..76 mm "定子孔径"
+  param groove = 0.6 mm in 0..1.2 mm "散热槽深"
+  param web_t = 2.2 mm in 1.8..4 mm "中隔板厚"
+
+  // 套住定子的外筒
+  sketch barrel_plan on xy(12.8 mm) { outline = circle(d: od) - circle(d: bore) }
+  barrel = extrude(barrel_plan, 28.6 mm)
+  // 定子前端台肩，也是两圈螺纹孔的基体
+  sketch shoulder_plan on xy(33.2 mm) { outline = circle(d: od - 1 mm) - circle(d: 69.8 mm) }
+  shoulder = extrude(shoulder_plan, 8.2 mm)
+  // why: 止口原来只靠六条筋的顶边连着，现在整圈连到中隔板和台肩
+  sketch spigot_base_plan on xy(39.2 mm) { outline = circle(d: od - 1 mm) - circle(d: 66.5 mm) }
+  spigot_base = extrude(spigot_base_plan, 2.2 mm)
+  // 中隔板，把电机和第二级隔开
+  sketch web_plan on xy(37 mm) { outline = circle(d: 72 mm) - circle(d: 35 mm) }
+  web = extrude(web_plan, web_t)
+  // 前壳与第二级齿圈的定位止口 Ø69.2 h6
+  sketch spigot_plan on xy(41 mm) { outline = circle(d: 69.2 mm) - circle(d: 66.5 mm) }
+  spigot = extrude(spigot_plan, 3 mm)
+  // 环形散热槽，与外圆同一次装夹车出
+  sketch groove_plan on xz { slots = repeat(rect(2 * groove, 2.4 mm), at: row(from: [od / 2, 15.6 mm], to: [od / 2, 31.4 mm], count: 5)) }
+  grooves = cut(groove_plan, axis: y)
+  // 定子螺钉让位槽，精镗 Ø75 之前在实心料上钻出
+  sketch screw_way_plan on xy(33.2 mm) { ways = repeat(circle(d: 3.1 mm), at: ring(center: [0, 0], d: 73.8 mm, count: 6)) }
+  screw_ways = cut(screw_way_plan, depth: 21 mm)
+  // 螺钉凸台之间挖空减重，从外圆径向铣；内角允许到 R1.6（Ø3 立铣刀）
+  sketch pocket_plan on xy(40.2 mm) {
+    band = circle(d: od + 4 mm) - circle(d: 74.2 mm)
+    six = spin(rect(90 mm, 6.4 mm), count: 3, step: 60 deg)
+    eight = turn(spin(rect(90 mm, 6.4 mm), count: 4, step: 45 deg), 22.5 deg)
+    pockets = band - six - eight
+  }
+  pockets = cut(pocket_plan, depth: 5.6 mm)
+  // 前壳螺钉的 M2.5 螺纹孔（ISO 262）
+  front_taps = hole(shoulder.end, at: ring(center: [0, 0], d: 73.6 mm, count: 8, start: 22.5 deg), thread: "M2.5", depth: 8.2 mm)
+  // 定子夹紧螺钉的 M2.5 螺纹孔
+  sketch stator_tap_plan on xy(33.2 mm) { taps = repeat(circle(d: 2.05 mm), at: ring(center: [0, 0], d: 73.8 mm, count: 6)) }
+  stator_taps = cut(stator_tap_plan, depth: 7 mm, from: -7 mm)
+  // 一级齿圈防转销孔 Ø2 H7（ISO 286）
+  ring_dowels = hole(web.end, at: ring(center: [0, 0], d: 47 mm, count: 4, start: 15 deg), d: 2 mm)
+  // 第一级齿圈固定螺钉，沉头 ISO 14581，通孔 ISO 273，沉孔 ISO 15065
+  // why: 后支撑环加厚后离中隔板只剩 0.7，螺钉头必须沉进板里
+  ring_holes = hole(web.end, at: ring(center: [0, 0], d: 47 mm, count: 6), d: 2.9 mm, countersink_d: 5.2 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_screw = spin(place(origin: [23.5 mm, 0, 37 mm + web_t], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+  frame ring_dowel = spin(place(origin: [23.5 mm * cos(15 deg), 23.5 mm * sin(15 deg), 35 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+}

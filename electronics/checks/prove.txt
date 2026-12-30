@@ -1,0 +1,8 @@
+caught c06_marks ['D1 no silk mark near pin 1']
+caught c07_edge ['C6 ceramic across the edge, -0.96 mm']
+caught c09_decoupling ['U3.35 to C39 16.15 mm > 3.0']
+caught c10_hardware ['H1 F.Cu foreign copper 2.80 from centre, washer reaches 2.98']
+caught c11_leftover ['dangling end /NRST on In5.Cu at 30.50,-8.00', 'dangling end /NRST on In5.Cu at 31.50,-8.00']
+caught c12_emc ['edge stretch without a ground via 35.8 mm']
+caught c13_rules ['class Default clearance 0.15 -> 0.1']
+caught c05_dfm ['B gap 0.008 near 113.6,-100.0', 'B hole-copper 0.132 at 101.00,-72.10', 'B hole-copper 0.157 at 100.65,-72.50']

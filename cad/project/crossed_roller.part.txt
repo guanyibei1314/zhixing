@@ -1,0 +1,18 @@
+partdown 3
+part "交叉滚子轴承 RA5008" {
+  // THK RA5008C，50×66×8；轴 h5、座 H7（ISO 286）；内部简化
+  // rough: 滚子沟道外形简化，倒角按样本复核
+  material "100Cr6" (density: 7810 kg/m3)
+  color "#d9dee2"
+  bought
+  designation "THK RA5008C"
+  mass 80 g
+  sketch plan on xy { outline = circle(d: 66 mm) - circle(d: 50 mm) }
+  body = extrude(plan, 8 mm)
+  // 内外圈之间的缝
+  sketch gap_plan on body.top { outline = circle(d: 59.2 mm) - circle(d: 57.6 mm) }
+  gap = cut(gap_plan, depth: 1.6 mm)
+  sketch gap_back_plan on body.bottom { outline = circle(d: 59.2 mm) - circle(d: 57.6 mm) }
+  gap_back = cut(gap_back_plan, depth: 1.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

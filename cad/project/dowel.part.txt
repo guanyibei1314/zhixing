@@ -1,0 +1,14 @@
+partdown 3
+part "圆柱销" {
+  // ISO 8734 淬硬圆柱销，m6
+  material "Hardened steel" (density: 7850 kg/m3)
+  color "#e4e7ea"
+  bought
+  designation "ISO 8734 {d:mm}x{length:mm}"
+  param d = 3 mm in 1..6 mm "直径"
+  param length = 12 mm in 3..30 mm "长度"
+  sketch plan on xy { outline = circle(d: d) }
+  pin = extrude(plan, length)
+  ends = chamfer(edges(pin.top + pin.bottom, pin.sides), 0.12 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

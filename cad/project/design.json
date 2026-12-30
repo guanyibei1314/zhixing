@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T21:30:00Z"
+ },
+ "title": "人形机器人膝关节执行器",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "膝关节带小腿屈伸"
+  },
+  {
+   "title": "Build it",
+   "about": "从定子到输出法兰的装配顺序"
+  },
+  {
+   "title": "Check flange",
+   "about": "280 N·m 冲击下输出架会屈服吗"
+  },
+  {
+   "title": "Simulate heat",
+   "about": "Estimate 140 N·m 能维持多久"
+  },
+  {
+   "title": "Compare ratios",
+   "about": "不同速比的发热与转速"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-29T06:58:44.339Z"}
+}

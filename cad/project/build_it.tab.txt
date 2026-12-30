@@ -1,0 +1,2065 @@
+{
+ "title": "Build it",
+ "about": "CNC 样机的加工、外购和装配",
+ "show": "build",
+ "format": "4.161",
+ "buy": [
+  {
+   "name": "{material} 圆棒 Ø85 mm",
+   "parts": [
+    "housing.part",
+    "bulkhead.part",
+    "rear_cover.part",
+    "front_housing.part"
+   ],
+   "note": "机壳类零件的毛坯，总长约 120 mm（含夹持余量），附材质证明",
+   "count": 1
+  },
+  {
+   "name": "{material} 圆棒 Ø75 mm",
+   "parts": [
+    "spacer.part"
+   ],
+   "note": "隔环毛坯，车到厚 1.8 mm 再配磨，长约 25 mm",
+   "count": 1
+  },
+  {
+   "name": "{material} 圆棒 Ø65 mm",
+   "parts": [
+    "output_carrier.part",
+    "support_ring.part"
+   ],
+   "note": "总长约 95 mm，含夹持余量",
+   "count": 1
+  },
+  {
+   "name": "{material} 圆棒 Ø22 mm",
+   "parts": [
+    "encoder_holder.part"
+   ],
+   "note": "长约 30 mm",
+   "count": 1
+  },
+  {
+   "name": "{material} 圆棒 Ø35 mm",
+   "parts": [
+    "rotor_shaft.part",
+    "sun1_pinion.part",
+    "carrier1.part",
+    "planet1.part",
+    "planet2.part"
+   ],
+   "note": "渗碳齿轮钢，总长约 250 mm，附炉号",
+   "count": 1
+  },
+  {
+   "name": "{material} 圆棒 Ø75 mm",
+   "parts": [
+    "ring1.part",
+    "lock_nut.part"
+   ],
+   "note": "一级齿圈和轴承锁紧螺母，调质态，总长约 40 mm",
+   "count": 1
+  },
+  {
+   "name": "{material} 圆棒 Ø13 mm",
+   "parts": [
+    "pin1.part",
+    "pin2.part"
+   ],
+   "note": "行星销，总长约 220 mm",
+   "count": 1
+  },
+  {
+   "name": "{material} 圆棒 Ø50 mm",
+   "parts": [
+    "rotor_hub.part"
+   ],
+   "note": "转子轮毂，20 钢，长约 35 mm",
+   "count": 1
+  },
+  {
+   "name": "{material} 光轴 Ø3 mm",
+   "parts": [
+    "output_shaft.part"
+   ],
+   "note": "h6，长约 60 mm，无磁或弱磁",
+   "count": 1
+  },
+  {
+   "name": "0.2 mm 无取向硅钢片",
+   "parts": [
+    "stator.part"
+   ],
+   "note": "IEC 60404-8-8，约 85 片，由叠片厂供料",
+   "count": 1
+  },
+  {
+   "name": "漆包圆铜线 Ø0.85，180 (H) 级",
+   "parts": [
+    "coil.part"
+   ],
+   "note": "1 级漆膜（IEC 60317），铜约 68 g，另加损耗",
+   "count": 1
+  },
+  {
+   "name": "M4 钢丝螺套，长 6 mm",
+   "note": "DIN 8140；大腿侧和小腿侧各 8 只，备 2 只",
+   "count": 18
+  },
+  {
+   "name": "槽绝缘纸和层间绝缘",
+   "note": "耐热 180 级（IEC 60085）"
+  },
+  {
+   "name": "耐热 180 级浸渍树脂",
+   "note": "固化温度须低于 7075 的回火温度，浸渍在装入机壳前做"
+  },
+  {
+   "name": "磁钢结构胶",
+   "note": "工作温度 150 °C 以上，按说明书处理表面"
+  },
+  {
+   "name": "圆柱固持胶（厌氧胶）",
+   "note": "如 LOCTITE 648：间隙到 0.15 mm，-55…180 °C。用于二级齿圈、定子、转子轴、轮毂、磁环托架、编码轴和立柱圆柱销"
+  },
+  {
+   "name": "中强度螺纹锁固胶"
+  },
+  {
+   "name": "齿轮轴承润滑脂",
+   "note": "NLGI 1–2 级（DIN 51818），约 6 g"
+  },
+  {
+   "name": "M2.5 螺杆，长 80 mm",
+   "note": "装转子时当导柱",
+   "count": 2
+  },
+  {
+   "name": "无铅焊锡、异丙醇、无尘布"
+  },
+  {
+   "name": "12 AWG 硅胶电源线",
+   "note": "红、黑各约 0.3 m，外径约 4.5 mm，另一端接 XT60 插头（装在机外）"
+  },
+  {
+   "name": "M4×12 内六角螺钉，12.9 级",
+   "note": "ISO 4762；大腿侧和小腿侧各 8 颗，备 2 颗。长度按 5 mm 厚的腿部连接板算，旋入 7 mm，孔深 8 mm，不顶底。板厚不同时，长度 = 板厚 + 7 mm，再取不超过它的标准长度",
+   "count": 18
+  },
+  {
+   "name": "圆柱销 Ø6×12，m6 淬硬",
+   "note": "ISO 8734；小腿侧 4 只，必须装。插入法兰 7 mm",
+   "count": 4
+  },
+  {
+   "name": "圆柱销 Ø4×10，m6 淬硬",
+   "note": "ISO 8734；大腿侧 4 只，必须装。插入前壳 5 mm",
+   "count": 4
+  },
+  {
+   "name": "3M 5413 聚酰亚胺胶带",
+   "note": "总厚 0.07 mm；做三片绝缘膜，并包测温头和电源焊点"
+  },
+  {
+   "name": "绑扎玻璃丝带",
+   "note": "耐热 180 级，绑测温头用"
+  },
+  {
+   "name": "直流熔断器和熔断器座",
+   "note": "装在电池端，≥80 V DC，初值 40 A",
+   "count": 1
+  },
+  {
+   "name": "急停按钮和直流接触器",
+   "note": "切断 48 V 母线",
+   "count": 1
+  },
+  {
+   "name": "22 槽磁钢定位梳",
+   "note": "自制工装，铝或塑料；保证磁钢等分和轴向位置",
+   "count": 1
+  },
+  {
+   "name": "{material} 圆棒 Ø75 mm",
+   "parts": [
+    "ring2.part"
+   ],
+   "note": "二级齿圈，渗氮钢调质态，长约 30 mm，附炉号",
+   "count": 1
+  },
+  {
+   "name": "{material} 丝 Ø1.5 mm",
+   "parts": [
+    "lock_pin.part"
+   ],
+   "note": "截成 1.2 长，备几只",
+   "count": 1
+  },
+  {
+   "name": "预充电电路和制动电阻",
+   "note": "装在机器人电源板上，规格由电源板设计者按母线电压和制动能量定",
+   "count": 1
+  },
+  {
+   "name": "小腿外侧支撑轴承",
+   "note": "装在腿部结构上，尺寸由腿部设计者定",
+   "count": 1
+  },
+  {
+   "name": "缓冲限位块",
+   "note": "两端各一，行程至少 5.2°",
+   "count": 2
+  }
+ ],
+ "tools": [
+  "台式压力机和平行垫块",
+  "扭矩螺丝刀 0.2–1.5 N·m",
+  "2 mm 内六角批头",
+  "M2.5 沉头和低头螺钉对应的梅花批头",
+  "M4 钢丝螺套丝锥和安装工具",
+  "恒温烘箱",
+  "千分表与表座",
+  "深度千分尺和卡尺",
+  "耐压与绝缘测试仪",
+  "毫欧表",
+  "可限流直流电源",
+  "恒温烙铁",
+  "丁腈手套和护目镜",
+  "2.5 mm 与 3 mm 内六角批头，扭矩扳手 2–6 N·m",
+  "拉力计 0–100 N",
+  "扭矩扳手 20–200 N·m，六爪套筒（按螺母槽自制），装在小腿法兰上的止转板",
+  "Ø1.5 立铣刀和限深套，65 °C 固化用的齿圈定心工装"
+ ],
+ "ownTools": {
+  "grinding_machine": {
+   "does": "grind",
+   "when": 0.9,
+   "pieces": [
+    {
+     "work": true,
+     "turn": [
+      0,
+      0,
+      "720 deg * t"
+     ]
+    },
+    {
+     "at": [
+      "w / 2 + 40 mm + 6 mm * (1 - ease(t, 0, 0.5))",
+      0,
+      "h / 2 + 4 mm * wave(beat / 2)"
+     ],
+     "turn": [
+      0,
+      0,
+      "3600 deg * t"
+     ],
+     "pieces": [
+      {
+       "round": [
+        [
+         "40 mm",
+         "-8 mm"
+        ],
+        [
+         "40 mm",
+         "8 mm"
+        ]
+       ],
+       "color": "#b9a58c"
+      },
+      {
+       "round": [
+        [
+         "16 mm",
+         "-10 mm"
+        ],
+        [
+         "16 mm",
+         "10 mm"
+        ]
+       ],
+       "color": "steel"
+      },
+      {
+       "rod": [
+        [
+         0,
+         0,
+         "8 mm"
+        ],
+        [
+         0,
+         0,
+         "60 mm"
+        ]
+       ],
+       "d": "14 mm",
+       "color": "#6b737b"
+      }
+     ]
+    }
+   ]
+  },
+  "gear_hob": {
+   "does": "hob",
+   "when": 0.9,
+   "pieces": [
+    {
+     "work": true,
+     "turn": [
+      0,
+      0,
+      "720 deg * t"
+     ]
+    },
+    {
+     "at": [
+      "-w / 2 - 13 mm",
+      0,
+      "h + 14 mm - (h + 18 mm) * ease(t, 0.05, 0.9)"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "pieces": [
+      {
+       "round": [
+        [
+         "15 mm",
+         "-16 mm"
+        ],
+        [
+         "15 mm",
+         "16 mm"
+        ]
+       ],
+       "color": "steel"
+      },
+      {
+       "box": [
+        "4 mm",
+        "4 mm",
+        "34 mm"
+       ],
+       "at": [
+        "15 mm",
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        0,
+        "60 deg * i"
+       ],
+       "color": "#c9a23a",
+       "copies": 6
+      },
+      {
+       "rod": [
+        [
+         0,
+         0,
+         "-45 mm"
+        ],
+        [
+         0,
+         0,
+         "45 mm"
+        ]
+       ],
+       "d": "10 mm",
+       "color": "#6b737b"
+      }
+     ]
+    }
+   ]
+  },
+  "gear_shaper": {
+   "does": "shape",
+   "when": 0.9,
+   "pieces": [
+    {
+     "work": true,
+     "turn": [
+      0,
+      0,
+      "360 deg * t"
+     ]
+    },
+    {
+     "at": [
+      "w / 2 - 20 mm",
+      0,
+      "h + 4 mm + 10 mm * hop(beat)"
+     ],
+     "turn": [
+      0,
+      0,
+      "900 deg * t"
+     ],
+     "pieces": [
+      {
+       "round": [
+        [
+         "9 mm",
+         0
+        ],
+        [
+         "8 mm",
+         "8 mm"
+        ]
+       ],
+       "color": "#c9a23a"
+      },
+      {
+       "rod": [
+        [
+         0,
+         0,
+         "8 mm"
+        ],
+        [
+         0,
+         0,
+         "70 mm"
+        ]
+       ],
+       "d": "9 mm",
+       "color": "steel"
+      }
+     ]
+    }
+   ]
+  },
+  "winding_needle": {
+   "does": "add",
+   "like": "awl",
+   "pieces": [
+    {
+     "rod": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       "45 mm"
+      ]
+     ],
+     "d": "1.6 mm",
+     "color": "steel"
+    },
+    {
+     "box": [
+      "14 mm",
+      "14 mm",
+      "26 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "58 mm"
+     ],
+     "color": "#5b636b"
+    }
+   ]
+  }
+ },
+ "flexible": [
+  "coil",
+  "pad_a",
+  "pad_b",
+  "pad_c",
+  "swd_plug",
+  "film_front",
+  "film_rear",
+  "film_cover",
+  "lead_sleeve",
+  "cable_clamp",
+  "cable_clamp_top"
+ ],
+ "before": [
+  {
+   "title": "下单前核对",
+   "note": "电源线的外径、RA5008 的倒角、编码器芯片的读数距离，都以厂家当前样本为准。\n控制板还有 14 处没有布通，没有生产文件，现在不能下单。\n零件图、齿轮强度和电路请有资质的工程师复核后再投产。",
+   "do": {
+    "tool": "laptop",
+    "scrap": [
+     "200 mm",
+     "140 mm",
+     "2 mm",
+     "paper"
+    ],
+    "on": "all"
+   }
+  },
+  {
+   "title": "准备整机外的安全件",
+   "note": "机器人的电源板上要有：直流熔断器（额定不低于 80 V DC，先取 40 A，再按实测核定）、上电预充电、能吃掉制动能量的制动电阻，以及切断 48 V 的急停。本机里没有这几样。\n急停接触器装在电池侧：断开后，制动电阻和它的开关电路仍要和关节的母线相连，否则制动能量没处去。\n少了制动电阻，急停或下坡时母线电压会冲高，可能烧坏功率管。\n试验台要有吊架或支架。这几项是本设计的工程取值，投用前请有资质的人确认。",
+   "do": {
+    "tool": "laptop",
+    "scrap": [
+     "200 mm",
+     "140 mm",
+     "2 mm",
+     "paper"
+    ],
+    "on": "all"
+   }
+  },
+  {
+   "title": "腿部结构必须做到的三件事",
+   "note": "1. 小腿外侧另装一只支撑轴承，和本机同轴，两边一起架住小腿。只靠机内的 RA5008，倾覆载荷的余量不够。\n2. ±65° 两端用缓冲限位，不能用硬挡块。缓冲行程至少 5.2°，按 20 rad/s 撞上、电机已断电、弹性缓冲估算，把冲击压在 210 N·m 以内；行程只有 3.9° 时约 280 N·m。缓冲块还要吃掉小腿自己的动能。\n3. 实测之前，任何工况的膝关节力矩都不超过 210 N·m。硬挡块估算会到 440–770 N·m，可能打断齿。",
+   "do": {
+    "tool": "laptop",
+    "scrap": [
+     "200 mm",
+     "140 mm",
+     "2 mm",
+     "paper"
+    ],
+    "on": "all"
+   }
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "housing.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "车铣机壳",
+     "note": "内孔粗车到 Ø70 时先钻六个 Ø3.1 螺钉让位孔，再精镗。\n后侧一次装夹：Ø{housing.bore as length} H7、端面 s12.8、s33.2、s37，作基准 A；外圆和散热槽同一次车出。\n调头：Ø69.2 h6 止口、端面 s39.2 和 s41.4，对 A 同轴 Ø0.03（ISO 1101）。未注公差 ISO 2768-m。",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "+z"
+     }
+    },
+    {
+     "title": "攻机壳的螺纹孔",
+     "note": "14 个 M2.5（ISO 262，6H）。盲孔用螺旋槽丝锥，吹净切屑。\n中隔板上六个 Ø2.9 孔的沉孔到 Ø5.2，螺钉头必须低于板面：后支撑环在前面 0.7 mm 处转动。",
+     "do": {
+      "tool": "tap",
+      "on": "front_taps",
+      "in": "vise"
+     }
+    },
+    {
+     "title": "阳极氧化机壳",
+     "note": "先遮住 H7 孔、止口和螺纹孔。\n氧化层会改变配合尺寸，氧化后复测。",
+     "do": {
+      "tool": "dip_tank",
+      "does": "coat",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bulkhead.part",
+    "rear_cover.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "铣后隔板和后盖",
+     "note": "后隔板的两处轴承孔 H7 与外止口同轴。\n薄壁件用软爪或真空夹具，精铣前松一次夹。",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "-z"
+     }
+    },
+    {
+     "title": "攻后隔板的螺纹孔",
+     "note": "四个支柱孔 M2.5，6H。",
+     "do": {
+      "tool": "tap",
+      "on": "bulkhead.part.board_taps",
+      "in": "vise"
+     }
+    },
+    {
+     "title": "阳极氧化后隔板和后盖",
+     "note": "遮住轴承孔、止口、螺纹孔和三个散热凸台顶面。",
+     "do": {
+      "tool": "dip_tank",
+      "does": "coat",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_housing.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "车铣前壳",
+     "note": "齿圈孔 Ø69.2 H7 镗到尺寸，轴承孔 Ø66 留 0.2 mm 余量。\n八个键槽用 Ø4、R0.5 圆角立铣刀从后端面直插，深到 s50.7。\n外壁口袋角 R2，用 Ø3 立铣刀走圆弧，不能做成尖角。口袋不能铣穿：粘接面后面要整圈留 2.2 mm 壁厚。8 个 M4 按螺套底孔攻丝。",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "-z"
+     }
+    },
+    {
+     "title": "攻前壳的 M4 螺套孔",
+     "note": "用钢丝螺套专用丝锥，不是普通 M4 丝锥。",
+     "do": {
+      "tool": "tap",
+      "on": "thigh_mount",
+      "in": "vise"
+     }
+    },
+    {
+     "title": "阳极氧化前壳",
+     "note": "遮住两处 H7 孔、键槽和全部螺纹孔；粘接面不能氧化。",
+     "do": {
+      "tool": "dip_tank",
+      "does": "coat",
+      "on": "all"
+     }
+    },
+    {
+     "title": "装 M4 螺套，再精镗轴承孔",
+     "note": "旋入 8 只，低于端面约半圈到一圈，再折断安装柄。\n最后精镗 Ø66 H7，与 Ø69.2 同一基准，避免螺套把孔胀变形。",
+     "do": {
+      "tool": "hand",
+      "does": "fasten",
+      "on": "thigh_mount"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "output_carrier.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "车铣输出架",
+     "note": "前面：车 Ø50 轴颈（留磨量）、台肩 s57.4、退刀槽 Ø48.9（s64.8–65.4）和 M50×0.75 6g 螺纹（DIN 13-4），螺纹顶径低于磨后的轴颈。\n翻面，以轴颈和台肩找正：精铣四根立柱端面 s44.1、止推凸台和四个 Ø27.6 圆窝。\n立柱离行星轮齿顶理论 0.63 mm，加工后不能少于 0.5。\n行星销孔只打底孔；圆柱销孔的底孔钻深 8 mm。",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "+z"
+     }
+    },
+    {
+     "title": "攻输出架的螺纹孔",
+     "note": "8 个 M4 用螺套丝锥，立柱端面 4 个 M2.5 用普通丝锥，6H。",
+     "do": [
+      {
+       "tool": "tap",
+       "on": "shank_a + shank_b",
+       "in": "vise"
+      },
+      {
+       "tool": "tap",
+       "on": "post_taps",
+       "in": "vise"
+      }
+     ]
+    },
+    {
+     "title": "阳极氧化输出架",
+     "note": "遮住轴颈、螺纹和中心孔。\n销孔下一步才加工到尺寸，不用遮。",
+     "do": {
+      "tool": "dip_tank",
+      "does": "coat",
+      "on": "all"
+     }
+    },
+    {
+     "title": "装输出端螺套",
+     "note": "旋入 8 只 M4 钢丝螺套，低于端面。",
+     "do": {
+      "tool": "hand",
+      "does": "fasten",
+      "on": "shank_a + shank_b"
+     }
+    },
+    {
+     "title": "和后支撑环夹在一起铰、镗",
+     "note": "后支撑环放到立柱端面上，四颗 M2.5 拧紧，两件从此打配对号。\n先铰通四个 Ø4 H6 圆柱销孔，立柱里铰到 6.5 mm 以上，插入圆柱销；再从后面逐孔镗环上的 Ø12 P7 和输出架的 Ø8 P7，每组两孔主轴不移位。\n四组彼此 Ø0.008（目标值，由加工厂确认），对轴颈 Ø0.03（ISO 1101）。\n镗完拆开、洗净。这时还没有行星销，拆环不会带松任何零件。",
+     "do": {
+      "tool": "cnc_mill",
+      "on": "pin_holes + post_dowels",
+      "from": "-z"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "support_ring.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "铣后支撑环",
+     "note": "厚 4.2 mm。车端面 s44.1、外圆和中孔。\n铣止推凸台，钻螺钉孔和沉孔；四个 Ø12 和四个 Ø4 孔只打底孔。",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "+z"
+     }
+    },
+    {
+     "title": "阳极氧化后支撑环",
+     "note": "遮住 s44.1 端面。",
+     "do": {
+      "tool": "dip_tank",
+      "does": "coat",
+      "on": "all"
+     }
+    },
+    {
+     "title": "和输出架配镗销孔",
+     "note": "见输出架的最后一步：两件夹在一起加工，不单独做。\n配对号要对上，不能换件。",
+     "do": {
+      "tool": "cnc_mill",
+      "on": "pin_holes + dowel_holes",
+      "from": "-z"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "spacer.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "车隔环",
+     "note": "厚度先留 0.1 mm 余量，装配时按实测修磨。",
+     "do": {
+      "tool": "cnc_lathe",
+      "on": "all",
+      "in": "metal_lathe"
+     }
+    },
+    {
+     "title": "平磨隔环",
+     "note": "两端面平行。最终厚度等量完间隙再磨。",
+     "do": {
+      "tool": "lapping_board",
+      "does": "grind",
+      "on": "ends"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lock_nut.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "车锁紧螺母",
+     "note": "内螺纹 M50×0.75 6H 和后端面一次装夹车出，端面对螺纹跳动 0.01（ISO 1101）。\n接触面外径 Ø53.4，不能大于 53.5。\n按 6H 中下限车，拧上后能一直走到轴承端面。",
+     "do": {
+      "tool": "cnc_lathe",
+      "on": "all",
+      "in": "metal_lathe"
+     }
+    },
+    {
+     "title": "铣六个扳手槽",
+     "note": "宽 4、深 1.3，去毛刺。\n磷化后涂油防锈，后端面和螺纹保持干净。",
+     "do": {
+      "tool": "cnc_mill",
+      "on": "lugs",
+      "from": "+z"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "encoder_holder.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "车磁环托架",
+     "note": "用非磁铝合金，钢会带偏编码器。",
+     "do": {
+      "tool": "cnc_lathe",
+      "on": "all",
+      "in": "metal_lathe"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rotor_hub.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "车转子轮毂",
+     "note": "外圆、Ø17 H7 孔和凸肩端面一次装夹车出，同轴 Ø0.02（ISO 1101），不用再磨。",
+     "do": {
+      "tool": "cnc_lathe",
+      "on": "all",
+      "in": "metal_lathe"
+     }
+    },
+    {
+     "title": "钻轮毂的减重孔",
+     "note": "8 个 Ø9 通孔，去毛刺。",
+     "do": {
+      "tool": "drill_press",
+      "on": "windows",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "output_shaft.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "截取编码轴",
+     "note": "从 Ø3 h6 光轴截取，长 {output_shaft.ysize as length}。",
+     "do": {
+      "tool": "cnc_lathe",
+      "on": "ends",
+      "in": "metal_lathe"
+     }
+    },
+    {
+     "title": "磨编码轴端面",
+     "note": "两端倒角去毛刺，外圆保持 h6。",
+     "do": {
+      "tool": "grinding_machine",
+      "does": "grind",
+      "on": "ends"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ring1.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "blank": [
+    "75 mm",
+    "15 mm"
+   ],
+   "steps": [
+    {
+     "title": "车齿圈毛坯",
+     "note": "内孔、外圆和端面一次装夹。",
+     "do": {
+      "tool": "cnc_lathe",
+      "in": "metal_lathe",
+      "on": "outline + ends"
+     }
+    },
+    {
+     "title": "插内齿",
+     "note": "齿廓 ISO 53 A 型，精度 ISO 1328-1 6 级。\n变位系数照零件图。",
+     "do": {
+      "tool": "gear_shaper",
+      "does": "shape",
+      "on": "all"
+     }
+    },
+    {
+     "title": "钻攻一级齿圈的螺纹孔",
+     "note": "法兰上 6 个 M2.5，渗氮时用螺纹塞保护。",
+     "do": [
+      {
+       "tool": "drill_press",
+       "on": "ring1.part.taps + ring1.part.scallops",
+       "in": "vise"
+      },
+      {
+       "tool": "tap",
+       "on": "ring1.part.taps"
+      }
+     ]
+    },
+    {
+     "title": "渗氮齿圈",
+     "note": "渗氮后测齿圈变形和跨棒距，超差的退回。",
+     "do": {
+      "tool": "kiln",
+      "does": "heat_treat",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ring2.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "blank": [
+    "75 mm",
+    "15 mm"
+   ],
+   "steps": [
+    {
+     "title": "车二级齿圈毛坯",
+     "note": "内孔、外圆和端面一次装夹。\n后段外圆车到凸键高 Ø72.1，前段留 0.2 mm 磨量。",
+     "do": {
+      "tool": "cnc_lathe",
+      "in": "metal_lathe",
+      "on": "outline + ends"
+     }
+    },
+    {
+     "title": "铣八个圆凸键",
+     "note": "用 Ø3 立铣刀铣后段轮廓，凸键之间铣到 Ø69.1 ±0.02：这里也要粘接，胶缝太大就没有强度。\n凸键根部圆角 R0.3，免得应力集中。",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "-z"
+     }
+    },
+    {
+     "title": "插二级齿圈的内齿",
+     "note": "齿廓 ISO 53 A 型，精度 ISO 1328-1 6 级，变位系数照零件图。",
+     "do": {
+      "tool": "gear_shaper",
+      "does": "shape",
+      "on": "all"
+     }
+    },
+    {
+     "title": "渗氮，磨定位外圆",
+     "note": "渗氮后测变形和跨棒距。\n前段 5.8 mm 宽磨到 Ø69.2 g6，以齿圈节圆找正。",
+     "do": [
+      {
+       "tool": "kiln",
+       "does": "heat_treat",
+       "on": "all"
+      },
+      {
+       "tool": "grinding_machine",
+       "does": "grind",
+       "on": "land_band"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rotor_shaft.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "车转子轴毛坯",
+     "note": "轴颈和两处孔留磨量。",
+     "do": {
+      "tool": "cnc_lathe",
+      "in": "metal_lathe",
+      "on": "all"
+     }
+    },
+    {
+     "title": "转子轴渗碳淬火",
+     "note": "硬化层深按轴承轴颈的要求写进订单。",
+     "do": {
+      "tool": "kiln",
+      "does": "heat_treat",
+      "on": "all"
+     }
+    },
+    {
+     "title": "磨轴颈，线切割内齿形",
+     "note": "先磨 Ø17 k5，再以它找正，慢走丝切 17 齿内齿形。\n齿顶圆 Ø9.875 H7，对轴颈同轴 Ø0.01（ISO 286、ISO 1101）。",
+     "do": {
+      "tool": "grinding_machine",
+      "does": "grind",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sun1_pinion.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "blank": [
+    "12 mm",
+    "20 mm"
+   ],
+   "steps": [
+    {
+     "title": "车太阳轮轴毛坯",
+     "note": "外圆一刀到底，留磨量。",
+     "do": {
+      "tool": "cnc_lathe",
+      "in": "metal_lathe",
+      "on": "all",
+      "to": [
+       [
+        "4.95 mm",
+        "16 mm"
+       ],
+       [
+        "4.95 mm",
+        "33.95 mm"
+       ],
+       [
+        "2.25 mm",
+        "33.95 mm"
+       ],
+       [
+        "2.25 mm",
+        "16 mm"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "滚太阳轮的齿",
+     "note": "全长滚通，齿面留磨量，变位系数照零件图。",
+     "do": {
+      "tool": "gear_hob",
+      "does": "hob",
+      "on": "all"
+     }
+    },
+    {
+     "title": "太阳轮轴渗碳淬火",
+     "note": "按 ISO 6336-5:2016 的 MQ 级：齿面 58–62 HRC，齿顶硬化层不超过 0.20 mm（0.4×模数），层深由齿轮厂提出。",
+     "do": {
+      "tool": "kiln",
+      "does": "heat_treat",
+      "on": "all"
+     }
+    },
+    {
+     "title": "磨太阳轮的齿和齿顶圆",
+     "note": "齿精度 ISO 1328-1 6 级，齿顶圆 Ø9.875 h6（ISO 286）。磨后查烧伤。",
+     "do": {
+      "tool": "grinding_machine",
+      "does": "grind",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "carrier1.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "blank": [
+    "35 mm",
+    "28 mm"
+   ],
+   "steps": [
+    {
+     "title": "车一级行星架毛坯",
+     "note": "中心孔保留到磨齿结束，作为后面各道工序的基准。",
+     "do": [
+      {
+       "tool": "cnc_lathe",
+       "in": "metal_lathe",
+       "on": "all",
+       "to": [
+        [
+         "16.5 mm",
+         "34.2 mm"
+        ],
+        [
+         "16.5 mm",
+         "36.6 mm"
+        ],
+        [
+         "6.1 mm",
+         "36.6 mm"
+        ],
+        [
+         "6.1 mm",
+         "44.6 mm"
+        ],
+        [
+         "7.9 mm",
+         "44.6 mm"
+        ],
+        [
+         "7.9 mm",
+         "55.6 mm"
+        ],
+        [
+         "2.5 mm",
+         "55.6 mm"
+        ],
+        [
+         "2.5 mm",
+         "34.2 mm"
+        ]
+       ]
+      },
+      {
+       "tool": "drill_press",
+       "on": "pin_holes",
+       "in": "vise"
+      }
+     ]
+    },
+    {
+     "title": "插一级行星架的齿",
+     "note": "齿旁有 Ø33 圆盘，滚刀进不去，用插齿刀。\n齿面留珩磨量，变位系数照零件图。",
+     "do": {
+      "tool": "gear_shaper",
+      "does": "shape",
+      "on": "all"
+     }
+    },
+    {
+     "title": "一级行星架渗碳淬火",
+     "note": "二级太阳轮按 ISO 6336-5:2016 的 ME 级订货：齿面 58–62 HRC，心部 >30 HRC，残余奥氏体 ≤25%。\n有效硬化层 CHD550HV1 精加工后 0.15–0.23 mm，齿顶不超过 0.32 mm，太深会把细齿淬透变脆。\n要齿轮厂书面确认能否做到 ME 级，并随件交材料、硬度、层深和磨削烧伤的检验记录。",
+     "do": {
+      "tool": "kiln",
+      "does": "heat_treat",
+      "on": "all"
+     }
+    },
+    {
+     "title": "珩一级行星架的齿",
+     "note": "齿精度 ISO 1328-1 7–8 级，砂轮进不去，所以不磨齿。\n目标：螺旋线斜率 ≤5 µm，鼓形 4 µm，由齿轮厂确认；做不到就要改成分体。\n销孔 Ø4 P7 和圆盘后端面淬火后精加工。",
+     "do": {
+      "tool": "grinding_machine",
+      "does": "hone",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "planet1.part",
+    "planet2.part"
+   ],
+   "inputs": [
+    "method = Hob"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "滚行星轮齿",
+     "note": "同一级的四只同炉同批加工，齿厚分组配对。\n二级行星轮的毛坯两端齿顶先车 0.3×45° 倒角。",
+     "do": {
+      "tool": "gear_hob",
+      "does": "hob",
+      "on": "all"
+     }
+    },
+    {
+     "title": "行星轮渗碳淬火",
+     "note": "二级行星轮和二级太阳轮同为 ME 级：齿面 58–62 HRC，心部 >30 HRC，残余奥氏体 ≤25%。\n有效硬化层 CHD550HV1 精加工后 0.15–0.23 mm，齿顶不超过 0.32 mm，太深会把细齿淬透变脆。\n要齿轮厂书面确认能否做到 ME 级，并随件交材料、硬度、层深和磨削烧伤的检验记录。\n一级行星轮按 MQ 级：齿面 58–62 HRC，齿顶硬化层不超过 0.20 mm（0.4×模数），层深由齿轮厂提出。",
+     "do": {
+      "tool": "kiln",
+      "does": "heat_treat",
+      "on": "all"
+     }
+    },
+    {
+     "title": "磨齿和内孔",
+     "note": "内孔就是滚针滚道，公差 G6。精度 ISO 1328-1 6 级。\n二级行星轮：同组齿厚差 ±2 µm，螺旋线斜率 ≤5 µm，鼓形 4 µm。这三项是目标值，由齿轮厂确认。",
+     "do": {
+      "tool": "grinding_machine",
+      "does": "grind",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pin1.part",
+    "pin2.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "车行星销",
+     "note": "外圆留磨量，粗细两段的过渡圆角不能省。",
+     "do": {
+      "tool": "cnc_lathe",
+      "in": "metal_lathe",
+      "on": "all"
+     }
+    },
+    {
+     "title": "淬火并回火",
+     "note": "销子外圆是滚针滚道，硬度按轴承样本对滚道的要求。",
+     "do": {
+      "tool": "kiln",
+      "does": "heat_treat",
+      "on": "all"
+     }
+    },
+    {
+     "title": "磨外圆",
+     "note": "两种销的外圆全长都磨到 h5，压入段也是 h5，不要磨成 p6：过盈由孔的 P7 给出。\n二级销的 Ø8 一端和孔选配，过盈取 10 µm 以上；四只销同一组尺寸。",
+     "do": {
+      "tool": "grinding_machine",
+      "does": "grind",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "stator.part"
+   ],
+   "inputs": [
+    "method = laser"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "切硅钢片",
+     "note": "样机用激光切，切后退火或按叠片厂工艺恢复磁性能。",
+     "do": {
+      "tool": "laser_cutter"
+     }
+    },
+    {
+     "title": "叠压粘接铁心",
+     "note": "叠厚 {stator.stack as length}，槽和半圆缺口对齐。\n毛刺会刺破绝缘，逐槽检查。",
+     "do": {
+      "tool": "clamp",
+      "does": "stack and bond",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "coil.part"
+   ],
+   "inputs": [
+    "method = Wind"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "准备绕组",
+     "note": "每齿 11 匝 Ø0.85 漆包线，内层 6 匝、外层 5 匝交错。\n每相 8 个线圈、2 路并联，星形接法。\n实际绕制在装配第一步。",
+     "do": {
+      "tool": "winding_needle",
+      "does": "wind",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "magnet.part"
+   ],
+   "inputs": [
+    "method = Grind"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "磨瓦形磁钢",
+     "note": "按图定制 22 片，牌号 N48SH（IEC 60404-8-1）。\n请厂家一半充 N 极朝外、一半 S 极朝外并做标记。",
+     "do": {
+      "tool": "grinding_machine",
+      "does": "grind",
+      "on": "all"
+     }
+    },
+    {
+     "title": "镀防锈层",
+     "note": "镀层厚度计入外形尺寸。",
+     "do": {
+      "tool": "dip_tank",
+      "does": "coat",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sleeve.part"
+   ],
+   "inputs": [
+    "method = Layup"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "缠绕碳纤维套",
+     "note": "在芯轴上带张力缠绕并固化，内孔按转子实测外径配做。",
+     "do": {
+      "tool": "roller",
+      "does": "layup",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "board.part"
+   ],
+   "inputs": [
+    "method = PCB fabrication"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "制作控制板",
+     "note": "8 层板，厚 {board.t as length}。\n设计按 IPC-2221 和 IPC-2152，裸板按 IPC-6012 验收并做电测。\n目前还有 14 处没有布通，布完并复查之前不要下单。",
+     "do": {
+      "tool": "cnc_router",
+      "does": "PCB fabrication",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lock_pin.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "截防松销",
+     "note": "从 Ø1.5 不锈钢丝截 1.2 长，两端去毛刺。",
+     "do": {
+      "tool": "cnc_lathe",
+      "on": "ends",
+      "in": "metal_lathe"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "绕线并接成星形",
+   "note": "先垫槽绝缘，每齿 11 匝 Ø0.85（1 级漆膜），24 个线圈绕向照接线图。\n端部压到半径 34.15 mm 以内、伸出铁心不超过 2.9 mm，用样板检查；超出会碰近铝壳。\n三根引线从后侧引出，各留 60 mm。三相电阻互差超过图纸限值就返工。",
+   "do": [
+    {
+     "tool": "winding_needle",
+     "does": "add",
+     "on": "coil"
+    }
+   ],
+   "moves": [
+    {
+     "on": "stator",
+     "up": "+y"
+    },
+    {
+     "add": "coil",
+     "on": "stator",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "绑上两只测温头",
+   "note": "测温头先包一层聚酰亚胺胶带。\n一只贴在后侧端部外圆，一只贴在前侧端部内圆，两只错开 4 个齿（60°），落在不同相的线圈上，按接线图核对，用玻璃丝带绑紧。\n前侧引线沿槽走到后侧，再绕到出线口；长度不够就接一段耐热线并套管。第三相没有测温头，要靠固件按相电流估算温度。四根引线做标记，常温下测阻值，应接近 10 kΩ（25 °C）。",
+   "moves": [
+    {
+     "on": "stator",
+     "up": "-y"
+    },
+    {
+     "add": "sensor_front",
+     "on": "coil",
+     "from": "-y"
+    },
+    {
+     "on": "stator",
+     "up": "+y"
+    },
+    {
+     "add": "sensor_rear",
+     "on": "coil",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "浸树脂并做耐压试验",
+   "note": "浸渍、固化后刮净铁心外圆和内孔，再测一次测温头阻值。\n对铁心做耐压：交流 596 V、1 分钟（500 V + 2 × 额定电压，IEC 60034-1:2022 表 17 第 1 项）。\n测温线与铁心短接后再加压。试验区禁止触碰。",
+   "do": {
+    "tool": "bath",
+    "on": "coil"
+   },
+   "moves": [
+    {
+     "on": "stator",
+     "up": "+y"
+    }
+   ]
+  },
+  {
+   "title": "贴绝缘膜，粘入定子",
+   "note": "机壳台肩内壁和中隔板先贴一圈聚酰亚胺膜，不能有气泡或翻边。\n铁心外圆和孔脱脂，涂耐 155 °C 以上的固持胶。\n六个半圆缺口对准六个 M2.5 孔，滑到台肩贴实，按胶的说明固化。不加热、不过盈。",
+   "moves": [
+    {
+     "on": "housing",
+     "up": "+y"
+    },
+    {
+     "add": "film_front",
+     "on": "housing",
+     "from": "+y"
+    },
+    {
+     "add": "stator",
+     "on": "housing",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "装一级齿圈",
+   "note": "从后面穿过定子，法兰贴平中隔板。\n法兰上的一个凹口要对准前侧测温头，别压到它。",
+   "moves": [
+    {
+     "add": "ring1",
+     "on": "housing",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "装齿圈的四只销和六颗螺钉",
+   "note": "翻面，先压入四只 Ø2 圆柱销，让销把齿圈找正；销端低于隔板面。\n再装六颗 M2.5×5 沉头螺钉（ISO 14581，8.8 级），涂锁固胶，交叉拧到 0.6 N·m。\n用平尺检查：螺钉头和销都不能高出隔板面。",
+   "moves": [
+    {
+     "on": "housing",
+     "up": "-y"
+    },
+    {
+     "add": "ring1_dowel",
+     "on": "housing",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "ring1_screw",
+     "on": "housing",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "把交叉滚子轴承放进前壳",
+   "note": "RA5008 从后侧平推到底。\n外圈两半的螺钉不要动。",
+   "moves": [
+    {
+     "on": "front_housing",
+     "up": "+y"
+    },
+    {
+     "add": "output_bearing",
+     "on": "front_housing",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "量出隔环厚度并装入",
+   "note": "量轴承外圈后端面到前壳后端面的深度，减去齿圈宽和机壳止口高。\n隔环从 1.8 mm 磨到冷态高出 0.02–0.04 mm，保证压在轴承外圈上，而不是台阶上。",
+   "do": {
+    "tool": "calipers",
+    "on": "front_housing"
+   },
+   "moves": [
+    {
+     "add": "spacer",
+     "on": "output_bearing",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "粘入二级齿圈",
+   "note": "齿圈外圆、凸键和前壳孔脱脂，涂 LOCTITE 648，前后两段外圆都要有胶。\n八个凸键对准键槽滑到底，与隔环贴实。\n用定心工装夹住，连同工装在约 65 °C 固化，时间按胶的说明，冷透再拆：热机时胶缝才不会被拉开。\n装机前必须做热态反复扭矩试验：壳体 65 °C，正反两个方向轮流加载，逐级加到 ±210 N·m，每级后量齿圈对前壳的转角，打滑或转角逐次变大就不能用。只拉一次不算通过。循环次数还没有可靠依据，由有资质的工程师定。\n凸键是脱胶后的保险，别省掉胶。",
+   "moves": [
+    {
+     "add": "ring2",
+     "on": "front_housing",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "粘入输出编码轴",
+   "note": "孔和轴脱脂，涂厌氧胶，轴端与孔底面齐平。\n固化前用千分表校直，轴端跳动不超过 0.05 mm。",
+   "moves": [
+    {
+     "on": "output_carrier",
+     "up": "+y"
+    },
+    {
+     "add": "output_shaft",
+     "on": "output_carrier",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "压入销，再磨轴颈",
+   "note": "细端朝输出架，压到台阶贴紧，垫平，戴护目镜。用塞尺确认四个台阶都贴实。\n四只 Ø4×10 圆柱销涂薄薄一层 LOCTITE 648，压进立柱，外露约 4.1 mm；孔底有余量，销不能顶底。\n精磨 Ø50 轴颈：按实测轴承内孔配磨，20 °C 时间隙 15–25 µm，由 THK 确认。\n磨前封住孔，磨完洗净。",
+   "moves": [
+    {
+     "add": "pin2",
+     "on": "output_carrier",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "post_dowel",
+     "on": "output_carrier",
+     "from": "+y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "套上滚针和四个行星轮",
+   "note": "滚针涂薄脂。\n每个行星轮应能自由转动。",
+   "moves": [
+    {
+     "add": "needle2",
+     "on": "pin2",
+     "from": "+y"
+    },
+    {
+     "add": "planet2",
+     "on": "needle2",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "压上后支撑环",
+   "note": "按配对号放正，先让四只圆柱销进孔，再用平板冷压到贴住立柱，约 5–11 kN（估算）。压装时托住输出架的前端面。\n不要加热：环热了，四个销孔会一起往外移，反而套不上。\n四颗 M2.5×10 沉头（8.8 级）涂锁固胶，交叉拧到 0.6 N·m，螺钉头和圆柱销都不能高出环面。\n每个行星轮应留有轴向间隙。",
+   "moves": [
+    {
+     "add": "support_ring",
+     "on": "pin2",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "post_screw",
+     "on": "support_ring",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "把输出架装进前壳",
+   "note": "边转边放，让行星轮对上齿圈。\n用套筒顶住轴承内圈再推，不要让滚子受力。",
+   "moves": [
+    {
+     "on": "front_housing",
+     "up": "+y"
+    },
+    {
+     "add": "output_carrier",
+     "on": "output_bearing",
+     "from": "+y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "拧紧轴承锁紧螺母",
+   "note": "先用一套试件，把夹紧力和扭矩的关系测出来：110 N·m 时夹紧力不到 10 kN 就不能用这个扭矩。\n翻面。止转板固定在法兰上，由它受反力，别让齿轮受力。\n整组先热到约 70 °C，不涂胶拧到 110 N·m，松开；再涂中强度锁固胶，马上拧到 110 N·m。趁热拧，冷下来会夹得更紧。\n遮住轴承，用 Ø1.5 立铣刀在螺纹线上铣两个深 1.2 的孔，吸净切屑，各装一只防松销，孔口冲铆。孔底离轴承只有 0.4 mm，要用限深。\n螺母和销都不能高出法兰面，输出架应转动均匀。",
+   "moves": [
+    {
+     "on": "front_housing",
+     "up": "-y"
+    },
+    {
+     "add": "lock_nut",
+     "on": "output_carrier",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "lock_pin",
+     "on": "lock_nut",
+     "from": "-y",
+     "by": "press"
+    }
+   ],
+   "do": [
+    {
+     "tool": "oven",
+     "on": "lock_nut"
+    }
+   ]
+  },
+  {
+   "title": "装一级行星轮",
+   "note": "滚针涂薄脂，行星销穿过滚针，压到端帽留出轴向间隙。\n四个行星轮应能自由转动。",
+   "moves": [
+    {
+     "on": "carrier1",
+     "up": "+y"
+    },
+    {
+     "add": "planet1",
+     "on": "carrier1",
+     "from": "+y"
+    },
+    {
+     "add": "needle1",
+     "on": "planet1",
+     "from": "+y"
+    },
+    {
+     "add": "pin1",
+     "on": "carrier1",
+     "from": "+y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "合上前后两半",
+   "note": "齿面涂脂。前壳套上机壳止口，后支撑环不碰任何零件，离中隔板约 0.7 mm。\n合上后手转法兰，不能有擦碰声。\n八颗 M2.5 内六角（12.9 级）交叉分两次拧到 1.2 N·m，涂锁固胶。",
+   "moves": [
+    {
+     "on": "housing",
+     "up": "-y"
+    },
+    {
+     "add": "front_housing",
+     "on": "housing",
+     "from": "-y"
+    },
+    {
+     "add": "front_screw",
+     "on": "front_housing",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "放入一级行星架",
+   "note": "翻面，太阳轮从后面套过编码轴。\n边转输出法兰边往下放，两级齿都对上才会到底。",
+   "moves": [
+    {
+     "on": "housing",
+     "up": "+y"
+    },
+    {
+     "add": "carrier1",
+     "on": "ring1",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "粘接太阳轮轴和轮毂",
+   "note": "所有配合面脱脂，涂固持胶。\n太阳轮轴对齿插进转子轴，用工装定轴向位置：伸出 8.25 mm。\n轮毂从齿轮一端套上，前端面与轴端齐平。\n固化后检查：轮毂外圆对轴颈的跳动不超过 0.03 mm。",
+   "moves": [
+    {
+     "on": "rotor_shaft",
+     "up": "-y"
+    },
+    {
+     "add": "rotor_hub",
+     "on": "rotor_shaft",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "sun1_pinion",
+     "on": "rotor_shaft",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "粘贴 22 片磁钢",
+   "note": "套上 22 槽定位梳，由梳子定等分和轴向位置。\nN、S 极逐片交替，用指南针逐片核对。\n磁钢会突然吸合夹手，戴手套和护目镜，一次只拿一片。",
+   "moves": [
+    {
+     "add": "magnet",
+     "on": "rotor_hub",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "套上碳纤维套并做动平衡",
+   "note": "胶固化后再套。\n按 ISO 21940-11 做动平衡，等级 G2.5。\n只能去掉轮毂端面的料，不要钻磁钢。",
+   "moves": [
+    {
+     "add": "sleeve",
+     "on": "magnet",
+     "from": "-y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "贴膜，压入两只轴承",
+   "note": "后隔板朝电机的一面先贴聚酰亚胺膜，过线口处剪开。\n一只轴承从后面压，一只从前面压，都压到中间隔肩。\n只压外圈。",
+   "moves": [
+    {
+     "on": "bulkhead",
+     "up": "+y"
+    },
+    {
+     "add": "rotor_bearing_a",
+     "on": "bulkhead",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "film_rear",
+     "on": "bulkhead",
+     "from": "-y"
+    },
+    {
+     "on": "bulkhead",
+     "up": "-y"
+    },
+    {
+     "add": "rotor_bearing_b",
+     "on": "bulkhead",
+     "from": "-y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "热装后隔板，放入转子",
+   "note": "后隔板连同轴承加热到比室温高 80 °C，再把转子轴从前面放进去，力不能经过钢球。\n凸肩贴住前轴承内圈，冷却后用手转，应顺滑。",
+   "do": [
+    {
+     "tool": "oven",
+     "on": "bulkhead"
+    }
+   ],
+   "moves": [
+    {
+     "add": "rotor_shaft",
+     "on": "rotor_bearing_b",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "粘上转子编码磁环",
+   "note": "托架尾柄涂固持胶，插进转子轴后端，顶住后轴承内圈直到固化。\n检查转子轴向窜动不超过 0.05 mm。\n磁环是正弦充磁的 4 极环，粘在托架上，端面跳动不超过 0.05 mm。",
+   "moves": [
+    {
+     "on": "bulkhead",
+     "up": "+y"
+    },
+    {
+     "add": "encoder_holder",
+     "on": "rotor_shaft",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "encoder_ring",
+     "on": "encoder_holder",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "把转子放进定子",
+   "note": "两根 80 mm 长螺杆旋进机壳对面两个 M2.5 孔当导柱。\n三根引线各套一段绝缘套管，穿过后隔板的圆边过线口；四根测温线走上方的小孔。\n转子会被猛地吸向定子，手指离开缝隙，用压力机慢慢放下，边转边对齿。",
+   "moves": [
+    {
+     "on": "housing",
+     "up": "+y"
+    },
+    {
+     "add": "bulkhead",
+     "on": "housing",
+     "from": "+y"
+    },
+    {
+     "add": "lead_sleeve",
+     "on": "bulkhead",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "拧紧六颗长螺钉",
+   "note": "先装四颗，抽出导柱，再装两颗。\nM2.5×25 低头螺钉（ISO 14580 外形，08.8 级）涂锁固胶，交叉拧到 0.6 N·m；只有 4.8 级时拧 0.40。\n螺钉压紧的是后隔板外圈和机壳端面；它与铁心之间留 0.3 mm。\n手转输出法兰，应无摩擦声。",
+   "moves": [
+    {
+     "add": "stator_screw",
+     "on": "bulkhead",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "粘上输出编码磁片",
+   "note": "磁片 Ø4×2，粘在 Ø3 轴端，不要碰到转子托架。\n磁片端面到后隔板支柱端面 2.4 mm，用深度尺核对。",
+   "moves": [
+    {
+     "add": "encoder_disc",
+     "on": "output_shaft",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "装机后复测耐压",
+   "note": "三根引线还没焊到控制板时做。三根引线拧在一起，测温线与机壳短接。\n对机壳加交流 477 V、1 分钟（首次值的 80%，IEC 60034-1:2022）。\n击穿就拆开找压伤的引线或膜。试验后先放电再接触。",
+   "do": {
+    "tool": "laptop",
+    "on": "housing"
+   },
+   "moves": [
+    {
+     "on": "housing",
+     "up": "+y"
+    }
+   ]
+  },
+  {
+   "title": "焊接并检验控制板",
+   "note": "功率管、电容和小器件由贴片厂回流焊，CAN 插座最后焊。\n两根 12 AWG 电源线搭焊在后盖侧的两个大焊盘上：从外侧看，左边焊盘接红线（+48 V），右边接黑线（0 V）。上电前用万用表核对极性，接反会烧坏功率管。焊点包两层聚酰亚胺胶带。\n极性以板上印的 + 和 − 为准。按 IPC-A-610 检验。\n装机前用限流电源单独上电并烧写固件。不要带电插拔电源。\n关节在 CAN 总线末端时，把 JP1 和 JP3 两处都焊上；不在末端时都不焊。\n试电通过后做敷形涂覆，遮住两只编码器、插座、调试焊盘、电机线孔和功率管顶面。",
+   "do": {
+    "tool": "soldering_iron",
+    "on": "can_socket"
+   },
+   "moves": [
+    {
+     "on": "board",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "fets_a",
+      "fets_b",
+      "fets_c",
+      "capacitors"
+     ],
+     "on": "board",
+     "from": "+y"
+    },
+    {
+     "add": "can_socket",
+     "on": "board",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "装控制板，焊电机线和测温线",
+   "note": "放在四根支柱上，三根引线穿过对应焊孔再焊，剪齐。\n四根测温线焊到板上的测温焊盘。\n焊点高度不能碰后盖，焊剂清洗干净。先记下相序。\n清洗后给这些焊点补涂敷形涂层。",
+   "moves": [
+    {
+     "add": "board",
+     "on": "bulkhead",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "贴垫、夹线，合上后盖",
+   "note": "三片 1.0 mm 导热垫盖满功率管，合盖后压到约 0.67 mm。\n压线块下半先放进后盖缺口，电源线卧进线槽，再盖上半。\n四颗 M2.5 沉头交叉拧到约 0.4 N·m（按电路板受压保守取的估算值）。\n后盖边缘与后隔板之间应留约 0.3 mm 均匀缝。最后塞上调试口堵头。",
+   "moves": [
+    {
+     "add": [
+      "pad_a",
+      "pad_b",
+      "pad_c"
+     ],
+     "on": "board",
+     "from": "+y"
+    },
+    {
+     "add": "cable_clamp_top",
+     "on": "bulkhead",
+     "from": "+y"
+    },
+    {
+     "add": "cable_clamp",
+     "on": "bulkhead",
+     "from": "+y"
+    },
+    {
+     "add": "film_cover",
+     "on": "bulkhead",
+     "from": "+y"
+    },
+    {
+     "add": "rear_cover",
+     "on": "bulkhead",
+     "from": "+y"
+    },
+    {
+     "add": "cover_screw",
+     "on": "rear_cover",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "swd_plug",
+     "on": "rear_cover",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "拉一拉电源线",
+   "note": "沿出线方向用 60 N 拉每根线，每秒一次，共 100 次。\n拉力和次数参照插头线夹的试验（IEC 60884-1 第 23 章），本机没有专用标准。\n线不能滑动，焊点两端电阻不变。",
+   "moves": [
+    {
+     "on": "housing",
+     "up": "+y"
+    }
+   ]
+  },
+  {
+   "title": "空载上电检查",
+   "note": "机壳固定在台面上，输出端不装任何东西，手和线远离法兰。\n接好电池端熔断器和急停，先试一次急停。上电前再核对一次电源极性。\n限流 2 A、48 V，核对 CAN FD 通信、两个编码器方向和两只测温头读数，再校准零位。",
+   "do": {
+    "tool": "laptop",
+    "on": "housing"
+   },
+   "moves": [
+    {
+     "on": "housing",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "装到腿上",
+   "note": "大腿面和小腿面在同一平面上，小腿零件要有凸台：直径不超过 48 mm，高至少 1 mm，才不会蹭到外壳。\n先装销再上螺钉：法兰侧四只 Ø6×12，前壳侧四只 Ø4×10。只靠螺钉摩擦，不到 140 N·m 就会打滑。\n两侧各八颗 M4×12（12.9 级）涂中强度锁固胶，交叉分两次拧到 5.1 N·m，旋入 7 mm，不顶底。\n装上小腿外侧的支撑轴承，和本机同轴；先装本机一侧，再让外侧轴承自由就位，不要硬拉。\n两端装缓冲限位，±59.8° 或更早 开始接触，±65° 前停住。慢慢推到两端各试一次。",
+   "do": {
+    "tool": "hex_key",
+    "on": "output_carrier"
+   },
+   "moves": [
+    {
+     "on": "housing",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "带载试验的规矩",
+   "note": "腿要挂在吊架上或放在支架里，人站在摆动范围外，急停放在手边。\n断电后关节没有制动，会被重量压下来，也能被外力反向推动。\n带载后外壳会很烫，冷却前不要摸。\n逐级加载，实测前冲击不超过 210 N·m；靠近两端时软件要先减速。绕组到 130 °C 停机冷却。\n140 N·m 每次最多 5 s，绕组已热时要更短。\n固件要先在空载时逐项试过：上电默认零力矩；CAN 中断后转为阻尼，不保持原来的力矩；三相分别限流和估算温度；软件角度限位；母线过压时停止回馈。\n请有资质的工程师先复核。",
+   "do": {
+    "tool": "laptop",
+    "on": "housing"
+   },
+   "moves": [
+    {
+     "on": "housing",
+     "up": "+z"
+    }
+   ]
+  }
+ ]
+}

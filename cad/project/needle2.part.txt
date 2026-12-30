@@ -1,0 +1,16 @@
+partdown 3
+part "滚针保持架 K12×15×10" {
+  // rough: 保持架外形简化
+  material "100Cr6" (density: 7810 kg/m3)
+  color "#e4e7ea"
+  bought
+  designation "ISO 3030 K12x15x10"
+  mass 2.9 g
+  sketch plan on xy(0.5 mm) {
+    needles = repeat(circle(d: 1.5 mm), at: ring(center: [0, 0], d: 13.5 mm, count: 16))
+    cage = circle(d: 14.1 mm) - circle(d: 12.9 mm)
+    outline = needles + cage
+  }
+  cage = extrude(plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

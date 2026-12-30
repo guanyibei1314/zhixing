@@ -1,0 +1,26 @@
+partdown 3
+part "绕组线圈" {
+  // 漆包圆铜线 Ø0.85，1 级漆膜（IEC 60317），180 (H) 级；每齿 11 匝，内 6 外 5 交错
+  // rough: 用实心外形代表绕组，匝数和端部走线未画
+  material "Copper winding" (density: 5200 kg/m3)
+  color "#b8692f"
+  made by "wind"
+  mass 2.81 g
+
+  sketch side_plan on xy(13.3 mm) {
+    coil = polygon([[28.1 mm, -3.45 mm], [34.6 mm, -4.3 mm], [34.6 mm, 4.3 mm], [28.1 mm, 3.45 mm]], corner: 0.8 mm)
+  }
+  coil = extrude(side_plan, 22.8 mm)
+  // 铁心齿与槽绝缘穿过的窗口
+  sketch tooth_plan on xy(33.5 mm) { tooth = rect(9 mm, 4.1 mm, center: [31.3 mm, 0]) }
+  tooth_window = cut(tooth_plan, depth: 17.6 mm)
+
+  // why: 端部向内收，离机壳台肩约 0.75；IEC 60664-1 在污染等级 2、冲击 500 V 时要求 0.2
+  param end_r = 34.15 mm in 33..34.7 mm "端部最大半径"
+  sketch rear_trim_plan on xy(16.8 mm) { band = circle(r: 45 mm) - circle(r: end_r) }
+  rear_trim = cut(rear_trim_plan, depth: 4 mm)
+  sketch front_trim_plan on xy(32.6 mm) { band = circle(r: 45 mm) - circle(r: end_r) }
+  front_trim = cut(front_trim_plan, depth: 4 mm, from: -4 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

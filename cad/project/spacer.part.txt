@@ -1,0 +1,10 @@
+partdown 3
+part "隔环" {
+  // 7075-T6；压在齿圈与轴承外圈之间，毛坯厚 1.8，按实测修磨到冷态高出 0.02–0.04；图示 1.40
+  material "7075-T6"
+  color "#c9ced3"
+  made by turn then grind
+  sketch plan on xy(56 mm) { outline = circle(d: 69.2 mm) - circle(d: 61 mm) }
+  ring = extrude(plan, 1.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "二级行星轮" {
+  // 18CrNiMo7-6 渗碳磨齿；模数 0.8（ISO 54），精度 ISO 1328-1 6 级；内孔 Ø15 G6 配 K12×15×10 滚针（ISO 3030）
+  // 目标值，由齿轮厂确认：同组四只齿厚差 ±2 µm，螺旋线斜率偏差 ≤5 µm，齿向鼓形 4 µm
+  // 材料与热处理按 ISO 6336-5:2016 的 ME 级；齿面磨后 58–62 HRC（标准范围 58–64），心部 >30 HRC，残余奥氏体 ≤25% 且细小弥散；有效硬化层 CHD550HV1 精加工后 0.15–0.23 mm，齿顶任何处不得超过 0.32 mm（0.4×模数）。数值由齿轮厂确认
+  material "18CrNiMo7-6" (density: 7850 kg/m3)
+  color "#c2a14a"
+  made by "hob" then heat_treat then grind
+  sketch plan on xy { outline = (gear(31, module: 0.8 mm, shift: -0.004, backlash: 0.03 mm, arcs: true) & circle(d: 26.33 mm)) - circle(d: 15 mm) }
+  body = extrude(plan, 11 mm)
+  // why: 齿顶两端倒角 0.3×45°，给立柱根部圆角让位
+  sketch tip_plan on xz { corners = polygon([[12.865 mm, 0], [13.6 mm, 0], [13.6 mm, 0.735 mm]]) + polygon([[12.865 mm, 11 mm], [13.6 mm, 11 mm], [13.6 mm, 10.265 mm]]) }
+  tip_chamfers = cut(tip_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "二级行星销" {
+  // 100Cr6 淬硬磨削；Ø12 与 Ø8 两段都磨到 h5，孔用 P7（ISO 286）；Ø8 一端选配到过盈 10 µm 以上
+  // why: 输出架轴颈只有 Ø50，Ø12 孔会破边，所以这一端缩到 Ø8
+  material "100Cr6" (density: 7810 kg/m3, modulus: 210 GPa, yield: 1700 MPa)
+  color "#dfe3e6"
+  made by turn then heat_treat then grind
+  sketch body_plan on xy(-4.7 mm) { outline = circle(d: 12 mm) }
+  body = extrude(body_plan, 15.95 mm)
+  sketch neck_plan on xy(11 mm) { outline = circle(d: 8 mm) }
+  neck = extrude(neck_plan, 8.3 mm)
+  // 减重孔
+  hollow = hole(body.start, at: [0, 0], d: 8.4 mm, depth: 13 mm)
+  through = hole(neck.end, at: [0, 0], d: 4 mm)
+  // 根部过渡圆角
+  root = fillet(edges(neck.sides, body.end, concave), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

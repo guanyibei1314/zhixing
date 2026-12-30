@@ -1,0 +1,67 @@
+partdown 3
+part "输出架与小腿法兰" {
+  // 7075-T6；基准 A = Ø50 轴颈，B = 台肩 s57.4；四根立柱端面 s44.1 与行星销孔同一次装夹
+  // 轴颈 Ø50 按实测轴承内孔配磨，20 °C 时间隙 15–25 µm（65 °C 时约 -7.5…+15 µm），由 THK 确认，销孔 Ø8 P7（ISO 286），一般公差 ISO 2768-mK
+  material "7075-T6"
+  color "#e08a3c"
+  made by machine then coat
+  or made by machine, material "Ti-6Al-4V"
+  param pin_r = 19.5 mm in 19..20 mm "行星销分布半径"
+  // 轴颈
+  sketch journal_plan on xy(56.1 mm) { outline = circle(d: 50 mm) }
+  journal = extrude(journal_plan, 10.9 mm)
+  // 台肩顶住轴承内圈；Ø53.4 不超过 THK 给的 ds 最大 53.5
+  sketch shoulder_plan on xy(56.1 mm) { outline = circle(d: 53.4 mm) }
+  shoulder = extrude(shoulder_plan, 1.3 mm)
+  // 立柱根部的薄缘，比台肩低 0.5，不碰轴承外圈
+  sketch rim_plan on xy(56.1 mm) { outline = circle(d: 59 mm) }
+  rim = extrude(rim_plan, 0.8 mm)
+  // why: 单边行星架在 280 N·m 时行星销歪 79 µm，四根立柱把后支撑环连成一体，销两端都受支撑
+  // 四根立柱：外圆 Ø59 减去中间 Ø40 和四个 Ø27.6 圆窝，离行星轮齿顶 0.63，圆窝用铣刀走圆弧加工
+  sketch post_plan on xy(44.1 mm) {
+    windows = repeat(circle(d: 27.6 mm), at: ring(center: [0, 0], d: 2 * pin_r, count: 4))
+    posts = circle(d: 59 mm) - circle(d: 40 mm) - windows
+  }
+  posts = extrude(post_plan, 12.4 mm)
+  // 立柱端面的圆柱销孔 Ø4 H6 与 M2.5 螺纹孔，销孔和后支撑环夹在一起铰
+  sketch dowel_plan on xy(44.1 mm) { holes = repeat(circle(d: 4 mm), at: ring(center: [0, 0], d: 53 mm, count: 4, start: 39.25 deg)) }
+  // why: 盲孔钻深 8，铰刀的引导段才不会让圆柱销顶底、把环垫高
+  post_dowels = cut(dowel_plan, depth: 8 mm, from: -8 mm)
+  sketch tap_plan on xy(44.1 mm) { holes = repeat(circle(d: 2.05 mm), at: ring(center: [0, 0], d: 51.8 mm, count: 4, start: 51.75 deg)) }
+  post_taps = cut(tap_plan, depth: 7 mm, from: -7 mm)
+  // 行星轮止推凸台
+  sketch pad_plan on xy(55.85 mm) { pads = repeat(circle(d: 18.5 mm), at: ring(center: [0, 0], d: 2 * pin_r, count: 4)) & circle(d: 53.4 mm) }
+  pads = extrude(pad_plan, 0.5 mm)
+  // 中心止推凸台，离二级太阳轮端面 0.25
+  sketch centre_pad_plan on xy(55.85 mm) { pad = circle(d: 11 mm) }
+  centre_pad = extrude(centre_pad_plan, 0.5 mm)
+  // 行星销盲孔 Ø8 P7，和后支撑环的 Ø12 P7 夹在一起、从后面一刀镗通，彼此位置度 Ø0.008（ISO 1101；目标值，由齿轮厂确认）
+  pin_holes = hole(pads.start, at: ring(center: [0, 0], d: 2 * pin_r, count: 4), d: 8 mm, depth: 8.25 mm, countersink_d: 9.8 mm)
+  // 背面环形减重槽，离安装螺纹孔底还有 1.5
+  sketch web_relief_plan on xy(55.85 mm) { outline = circle(d: 23 mm) - circle(d: 12 mm) }
+  web_relief = cut(web_relief_plan, depth: 1.65 mm, from: -1.65 mm)
+  // 立柱根部圆角 R1（圆角铣刀），冲击时根部应力最大；行星轮端面处仍留 0.5
+  post_roots = fillet(edges(posts.sides, rim.start, concave), 1 mm)
+  // 中心减重孔
+  center_relief = hole(journal.end, at: [0, 0], d: 14 mm, depth: 6.6 mm)
+  // 编码轴孔 Ø3 H7
+  shaft_hole = hole(center_relief.floor, at: [0, 0], d: 3 mm)
+  // 小腿安装孔 8×M4（ISO 262），配钢丝螺套
+  let m4 = ring(center: [0, 0], d: 34 mm, count: 4, start: 25 deg)
+  let m4b = ring(center: [0, 0], d: 34 mm, count: 4, start: 65 deg)
+  shank_a = hole(journal.end, at: m4, thread: "M4", depth: 8 mm)
+  shank_b = hole(journal.end, at: m4b, thread: "M4", depth: 8 mm)
+  // 轴颈前端 M50×0.75 6g 外螺纹（DIN 13-4、ISO 965-1），s65.4–67；图上按小径 Ø49.25 画成光轴
+  sketch thread_plan on xy(67 mm) { outline = circle(d: 60 mm) - circle(d: 49.25 mm) }
+  thread_zone = cut(thread_plan, depth: 1.6 mm)
+  // why: 轴承宽度公差 0/-0.12，螺母要能多走一点；退刀槽 Ø48.9 落在轴承 0.5 倒角下面，不减少配合长度
+  sketch runout_plan on xy(65.4 mm) { outline = circle(d: 60 mm) - circle(d: 48.9 mm) }
+  thread_runout = cut(runout_plan, depth: 0.6 mm)
+  // 螺母防松销的半孔，拧紧后和螺母一起铣
+  sketch lock_plan on xy(67 mm) { holes = repeat(circle(d: 1.5 mm), at: ring(center: [0, 0], d: 49.25 mm, count: 2, start: 30 deg)) }
+  lock_holes = cut(lock_plan, depth: 1.2 mm)
+  // 4×Ø6 H7 定位销孔（ISO 8734），冲击时传扭；Ø5 时孔口在 170–190 N·m 起就压出永久变形
+  dowels = hole(journal.end, at: ring(center: [0, 0], d: 26 mm, count: 4, start: 45 deg), d: 6 mm, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pins = spin(place(origin: [pin_r, 0, 44.6 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+}

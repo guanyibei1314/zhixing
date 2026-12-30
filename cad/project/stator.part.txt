@@ -1,0 +1,32 @@
+partdown 3
+part "定子铁心" {
+  // 0.2 mm 无取向硅钢叠片（IEC 60404-8-8），自粘或激光焊叠压，按图定制
+  material "Silicon steel" (density: 7650 kg/m3)
+  color "#7d8790"
+  made by laser then "stack and bond"
+
+  param od = 75 mm in 70..76 mm "外径"
+  param bore = 53.4 mm in 50..58 mm "内径"
+  param stack = 17 mm in 10..24 mm "叠厚"
+  param tooth_w = 3.8 mm in 3..5 mm "齿宽"
+  param yoke_t = 2 mm in 1.6..4 mm "轭厚"
+
+  sketch lamination on xy(16.2 mm) {
+    yoke = circle(d: od) - circle(d: od - 2 * yoke_t)
+    tooth = rect(tooth_w, (od - bore) / 2, center: [0, (od + bore) / 4])
+    teeth = spin(tooth, count: 24)
+    tips = circle(d: bore + 1.8 mm) - circle(d: bore)
+    openings = turn(spin(rect(1.6 mm, 6 mm, center: [0, bore / 2]), count: 24), 7.5 deg)
+    body = (yoke + (teeth - circle(d: bore)) + tips) & circle(d: od)
+    notches = repeat(circle(d: 2.9 mm), at: ring(center: [0, 0], d: 73.8 mm, count: 6))
+    outline = body - openings - notches
+  }
+  core = extrude(lamination, stack)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame coil_seat = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 24, about: z)
+  // 测温头位置：前侧贴绕组端部内圆，后侧贴外圆
+  // 前测温头比后测温头错开 4 个齿（60°）：24 槽 22 极时同相线圈每 4 齿一组，两只头因此落在不同相上
+  frame sensor_front = place(origin: [23.253 mm, 13.425 mm, 35 mm], z: [0, 0, 1], x: [0.5, -0.8660254, 0])
+  frame sensor_rear = place(origin: [0, 35.4 mm, 14.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

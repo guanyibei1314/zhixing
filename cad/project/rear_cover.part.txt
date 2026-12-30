@@ -1,0 +1,62 @@
+partdown 3
+part "后盖" {
+  // 7075-T6 数控加工；一般公差 ISO 2768-mK，配合 ISO 286
+  material "7075-T6"
+  color "#c9ced3"
+  made by machine then coat
+  or made by machine, material "6061-T6"
+
+  param od = 80 mm in 76..90 mm "外径"
+  param base_t = 1.4 mm in 1.2..3 mm "底板厚"
+  param wall_t = 1.3 mm in 1..2.5 mm "侧壁厚"
+  param depth_z = 10 mm in 8..14 mm "后盖高度"
+  param boss_top = 3.88 mm in 2..5 mm "散热凸台顶面高度"
+
+  // 圆形底板
+  sketch base_plan on xy { disc = circle(d: od) }
+  base = extrude(base_plan, base_t)
+  // why: 侧壁比后隔板短 0.3，螺钉先夹紧支柱和电路板；板厚 1.6 ±10% 时侧壁也不会先顶死
+  // 侧壁，内孔 Ø77.4 与后隔板止口配合 H8/e8（ISO 286）
+  sketch wall_plan on xy { outline = circle(d: od) - circle(d: od - 2 * wall_t) }
+  wall = extrude(wall_plan, depth_z)
+  // why: 支柱顶面是高度基准 A；管高 0.55–0.75（Infineon 外形表），名义间隙 5.2 - 0.65 - 3.88 = 0.67，1.016 厚导热垫压缩 10–61%
+  // 三个凸台经导热垫贴住功率管，高度对基准 A 公差 ±0.05（ISO 2768-f）
+  // why: 每对功率管的中心偏 0.5，凸台跟着偏，导热垫四边都多出至少 0.5
+  sketch boss_plan on xy {
+    left_boss = rect(8 mm, 14 mm, center: [-25 mm, 0.5 mm], corner: 1 mm)
+    right_boss = rect(8 mm, 14 mm, center: [25 mm, -0.5 mm], corner: 1 mm)
+    low_boss = rect(14 mm, 8 mm, center: [-0.5 mm, -25 mm], corner: 1 mm)
+  }
+  bosses = extrude(boss_plan, boss_top)
+  // 支柱压住电路板
+  let screw_at = [[-33 mm * sin(52 deg), 33 mm * cos(52 deg)], [-33 mm * sin(135 deg), 33 mm * cos(135 deg)], [-33 mm * sin(225 deg), 33 mm * cos(225 deg)], [-33 mm * sin(308 deg), 33 mm * cos(308 deg)]]
+  sketch post_plan on xy { posts = repeat(circle(d: 6 mm), at: screw_at) }
+  posts = extrude(post_plan, 5.2 mm)
+  // 散热浅槽
+  sketch fin_plan on xy {
+    slots_l = repeat(slot(from: [0, -22 mm], to: [0, 15 mm], width: 1.6 mm), at: row(from: [-19.5 mm, 0], to: [-9 mm, 0], count: 4))
+    slots_r = repeat(slot(from: [0, -22 mm], to: [0, 15 mm], width: 1.6 mm), at: row(from: [9 mm, 0], to: [19.5 mm, 0], count: 4))
+  }
+  fins = cut(fin_plan, depth: 0.6 mm, from: -0.6 mm)
+  // 调试口，平时用堵头封住
+  sketch swd_plan on xy { opening = slot(from: [-2.5 mm, -7.5 mm], to: [2.5 mm, -7.5 mm], width: 7 mm) }
+  swd_port = cut(swd_plan, depth: 3 mm, from: -2 mm)
+  // 电源线焊点和压线块下方让位，用 Ø2 立铣刀从内侧加工，深 0.7
+  sketch lead_plan on xy(1.4 mm) { relief = round((rect(15 mm, 18 mm, center: [0, 32.5 mm]) + rect(17.8 mm, 2.3 mm, center: [0, 37.4 mm])) & circle(d: 77.3 mm), 1 mm) + rect(14 mm, 6 mm, center: [0, 38.5 mm]) }
+  lead_relief = cut(lead_plan, depth: 0.7 mm)
+  // 压线块缺口，从侧壁前沿开到减薄后的底板；底板留下来压线
+  sketch clamp_plan on xy(10.3 mm) { gap = rect(14 mm, 6 mm, center: [0, 38.5 mm]) }
+  clamp_gap = cut(clamp_plan, depth: 9.6 mm)
+  // CAN 插座开口
+  sketch port_plan on xy {
+    can_a = turn(rect(9.5 mm, 12 mm, center: [0, 36 mm]), 32 deg)
+    can_b = turn(rect(9.5 mm, 12 mm, center: [0, 36 mm]), -32 deg)
+  }
+  ports = cut(port_plan, depth: 5.4 mm, from: -5.4 mm)
+  // 4×M2.5 沉头，通孔 ISO 273 中等级，沉孔 ISO 15065
+  screw_seats = hole(base.bottom, at: [[screw_at[0][0], -screw_at[0][1]], [screw_at[1][0], -screw_at[1][1]], [screw_at[2][0], -screw_at[2][1]], [screw_at[3][0], -screw_at[3][1]]], d: 2.9 mm, countersink_d: 5.5 mm)
+  rim_break = chamfer(edges(base.bottom, base.sides), 0.5 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_frames = axis(screw_seats, at: base.bottom)
+}

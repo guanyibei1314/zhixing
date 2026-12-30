@@ -1,0 +1,28 @@
+partdown 3
+part "电源线压线块" {
+  // 分成两半：合上后盖时，底板和后隔板把两半压拢，夹住两根 12 AWG 硅胶线（外径约 4.5）
+  // why: 两半之间留 0.5 缝，夹紧力只由硅胶线的弹性决定，不会顶住后盖
+  material "PA66" (density: 1150 kg/m3)
+  color "#2b2f33"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  param half: count = 0 in 0..1 "哪一半"
+  param wire_d = 4.5 mm in 3.5..5 mm "线的外径"
+  param opening = 3.8 mm in 3..4.5 mm "合拢后线槽高"
+  param seam = 0.5 mm in 0.3..1 mm "两半之间的缝"
+  let axis_h = 3.4 mm
+  let z0 = [0.7 mm, axis_h + seam / 2][half]
+  let z1 = [axis_h - seam / 2, 10.3 mm][half]
+  // 外侧填满后盖缺口，与外圆平齐
+  sketch block_plan on xy(z0) { block = rect(13.8 mm, 4.6 mm, center: [0, 38.7 mm]) & circle(d: 80 mm) }
+  block = extrude(block_plan, z1 - z0)
+  // 内侧台阶，拉线时卡住后盖侧壁
+  sketch step_plan on xy(z0) { step = rect(17 mm, 1.9 mm, center: [0, 37.35 mm], corner: 0.9 mm) & circle(d: 76.8 mm) }
+  step = extrude(step_plan, min(z1, 8.4 mm) - z0)
+  // 半圆线槽，深度使合拢后高 3.8，压缩约 16%
+  let lift = (wire_d - opening) / 2 * [1, -1][half]
+  frame wire_face = place(origin: [0, 41 mm, axis_h + lift], z: [0, 1, 0], x: [1, 0, 0])
+  sketch wire_plan on wire_face { ways = circle(d: wire_d, center: [3.2 mm, 0]) + circle(d: wire_d, center: [-3.2 mm, 0]) }
+  wires = cut(wire_plan, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

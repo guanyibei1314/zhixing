@@ -1,0 +1,15 @@
+partdown 3
+part "一级太阳轮轴" {
+  // 18CrNiMo7-6 渗碳；全长同一齿形：ISO 53 A 型，模数 0.5（DIN 780-1 第 1 系列），17 齿，精度 ISO 1328-1 6 级
+  // why: 整根滚齿、磨齿，没有台肩挡刀；后段的齿插进转子轴的内齿形传扭，不只靠胶
+  material "18CrNiMo7-6" (density: 7850 kg/m3)
+  color "#8f98a0"
+  made by turn then "hob" then heat_treat then grind
+  param teeth: count = 17 in 15..19 "一级太阳轮齿数"
+  // 齿顶圆 Ø9.875 h6（ISO 286）在转子轴孔中定心；s16.0–33.95，前端离行星架圆盘 0.25
+  sketch tooth_plan on xy(16 mm) { outline = gear(teeth, module: 0.5 mm, shift: 0.4, backlash: 0.02 mm, arcs: true) & circle(d: 9.875 mm) }
+  sun = extrude(tooth_plan, 17.95 mm)
+  // 输出编码轴穿过的通孔
+  bore = hole(sun.end, at: [0, 0], d: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

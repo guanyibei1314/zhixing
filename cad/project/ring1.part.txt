@@ -1,0 +1,22 @@
+partdown 3
+part "一级齿圈" {
+  // 42CrMo4 氮化；齿廓 ISO 53 A 型，模数 0.5（ISO 54），精度 ISO 1328-1 6 级
+  material "42CrMo4" (density: 7850 kg/m3)
+  color "#7f8a94"
+  made by turn then "shape" then heat_treat
+  // 筒体伸入转子内孔
+  sketch barrel_plan on xy(26.3 mm) { outline = circle(d: 41.6 mm) - ((gear(75, module: 0.5 mm, inside: true, shift: 0.45, backlash: 0.02 mm, arcs: true) + circle(d: 36.95 mm)) & circle(d: 39.2 mm)) }
+  teeth = extrude(barrel_plan, 7.75 mm)
+  sketch skirt_plan on xy(33.9 mm) { outline = circle(d: 41.6 mm) - circle(d: 39.3 mm) }
+  skirt = extrude(skirt_plan, 3.1 mm)
+  // 法兰贴住机壳中隔板
+  sketch flange_plan on xy(34.6 mm) { outline = circle(d: 52 mm) - circle(d: 39.3 mm) }
+  flange = extrude(flange_plan, 2.4 mm)
+  taps = hole(flange.end, at: ring(center: [0, 0], d: 47 mm, count: 6), thread: "M2.5")
+  // 4×Ø2 防转销孔（ISO 8734），螺钉摩擦不足以传全部反扭矩
+  dowel_holes = hole(flange.end, at: ring(center: [0, 0], d: 47 mm, count: 4, start: 15 deg), d: 2 mm)
+  // 螺钉之间减重
+  sketch scallop_plan on xy(37 mm) { cuts = repeat(circle(d: 11 mm), at: ring(center: [0, 0], d: 56 mm, count: 6, start: 30 deg)) }
+  scallops = cut(scallop_plan, depth: 2.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

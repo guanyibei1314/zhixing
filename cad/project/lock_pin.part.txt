@@ -1,0 +1,11 @@
+partdown 3
+part "螺母防松销" {
+  // Ø1.5 不锈钢丝截成 1.2 长；没有这么短的标准销，按加工惯例自制
+  // why: 倾覆载荷来回变向，只靠锁固胶不够，销骑在螺纹线上挡住螺母转动
+  material "304 stainless"
+  color "#dfe3e6"
+  made by "Cut"
+  sketch plan on xy { outline = circle(d: 1.5 mm) }
+  pin = extrude(plan, 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

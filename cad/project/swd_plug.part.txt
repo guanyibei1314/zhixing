@@ -1,0 +1,14 @@
+partdown 3
+part "调试口堵头" {
+  // 硅橡胶堵头，拔下后可用弹簧针接触板上的调试焊盘
+  material "Silicone rubber" (density: 1150 kg/m3)
+  color "#2b2f33"
+  made by mold
+  // 塞入后盖底板的长圆口
+  sketch body_plan on xy { outline = slot(from: [-2.5 mm, -7.5 mm], to: [2.5 mm, -7.5 mm], width: 7 mm) }
+  body = extrude(body_plan, 1.6 mm)
+  // 内侧倒扣，防止脱落
+  sketch lip_plan on xy(1.4 mm) { outline = slot(from: [-2.5 mm, -7.5 mm], to: [2.5 mm, -7.5 mm], width: 8.2 mm) }
+  lip = extrude(lip_plan, 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

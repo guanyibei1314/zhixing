@@ -1,0 +1,10 @@
+partdown 3
+part "后盖绝缘片" {
+  // 3M 5413 聚酰亚胺胶带，总厚 0.07，7000 V（ASTM D149）；盖住电源线焊点对面的铝底板
+  material "Polyimide" (density: 1420 kg/m3)
+  color "#d08a2a"
+  made by cut
+  sketch plan on xy(0.7 mm) { outline = rect(14.8 mm, 12.3 mm, center: [0, 29.9 mm], corner: 1.4 mm) }
+  film = extrude(plan, 0.07 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

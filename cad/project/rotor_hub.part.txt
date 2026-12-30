@@ -1,0 +1,25 @@
+partdown 3
+part "转子轮毂" {
+  // 20 钢（GB/T 699）一体车削：外圆、Ø17 H7 孔和凸肩端面一次装夹，同轴 Ø0.02（ISO 1101），不需要再磨
+  // why: 原来的铝辐板和钢轭压在一起，热态会松，17 长的轭只靠 1.8 宽支撑，端面也不垂直
+  material "1018 steel"
+  color "#a7afb6"
+  made by turn then drill
+  param web_t = 1.2 mm in 1..2.5 mm "辐板厚"
+  // 磁轭筒
+  sketch yoke_plan on xy(16.2 mm) { outline = circle(d: 46.4 mm) - circle(d: 42.4 mm) }
+  yoke = extrude(yoke_plan, 17 mm)
+  // 辐板，前端面 s25.7 离一级行星销端帽 0.5
+  sketch web_plan on xy(25.7 mm - web_t) {
+    disc = circle(d: 43 mm) - circle(d: 17 mm)
+    outline = disc
+  }
+  web = extrude(web_plan, web_t)
+  // 凸肩顶住前轴承内圈，挡住转子向后窜
+  sketch collar_plan on xy(23.4 mm) { outline = circle(d: 19.4 mm) - circle(d: 17 mm) }
+  collar = extrude(collar_plan, 1.4 mm)
+  // 减重孔
+  windows = hole(web.end, at: ring(center: [0, 0], d: 29.6 mm, count: 8, start: 22.5 deg), d: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame magnet_seat = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 22, about: z)
+}

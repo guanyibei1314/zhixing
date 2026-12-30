@@ -1,0 +1,16 @@
+partdown 3
+part "滚针保持架 K4×7×7" {
+  // rough: 保持架外形简化
+  material "100Cr6" (density: 7810 kg/m3)
+  color "#e4e7ea"
+  bought
+  designation "ISO 3030 K4x7x7"
+  mass 0.8 g
+  sketch plan on xy {
+    needles = repeat(circle(d: 1.5 mm), at: ring(center: [0, 0], d: 5.5 mm, count: 8))
+    cage = circle(d: 6.1 mm) - circle(d: 4.9 mm)
+    outline = needles + cage
+  }
+  cage = extrude(plan, 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "磁钢绑扎带" {
+  // 碳纤维缠绕带，防止高速时磁钢脱落
+  material "Carbon fiber wrap" (density: 1550 kg/m3)
+  color "#33383d"
+  made by layup
+  sketch plan on xy(16.2 mm) { outline = circle(d: 52.3 mm) - circle(d: 52.03 mm) }
+  band = extrude(plan, 17 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

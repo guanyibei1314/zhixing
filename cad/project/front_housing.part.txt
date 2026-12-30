@@ -1,0 +1,63 @@
+partdown 3
+part "前壳" {
+  // 7075-T6 数控加工；齿圈孔 Ø69.2 H7、RA5008 座孔 Ø66 H7（ISO 286），一般公差 ISO 2768-mK
+  material "7075-T6"
+  color "#d5d9dd"
+  made by machine then coat
+  or made by machine, material "6061-T6"
+
+  param od = 80 mm in 76..90 mm "外径"
+  param wall_t = 2.2 mm in 1.8..4 mm "口袋处壁厚"
+
+  // 外筒
+  sketch barrel_plan on xy(41.4 mm) { outline = circle(d: od) - circle(d: 61 mm) }
+  barrel = extrude(barrel_plan, 25.6 mm)
+  // 第二级齿圈孔 Ø69.2 H7，粘接面不氧化、脱脂
+  sketch gear_bore_plan on xy(41.4 mm) { bore = circle(d: 69.2 mm) }
+  gear_bore = cut(gear_bore_plan, depth: 16.4 mm, from: -16.4 mm)
+  // why: 台阶退到 s57.7，隔环只压轴承外圈，不会先碰台阶
+  // 交叉滚子轴承座 Ø66 H7
+  sketch bearing_bore_plan on xy(57.7 mm) { bore = circle(d: 66 mm) }
+  bearing_bore = cut(bearing_bore_plan, depth: 7.7 mm, from: -7.7 mm)
+  // 齿圈段外壁减重口袋，只为减重，角 R2，用 Ø3 立铣刀走圆弧
+  // why: 不再开窗；齿圈粘接面后面必须整圈有 2.2 厚的壁，胶才能传满扭矩
+  sketch pocket_plan on xy(57 mm) {
+    band = circle(d: od + 4 mm) - circle(d: 69.2 mm + 2 * wall_t)
+    pin_ribs = spin(rect(90 mm, 6 mm), count: 4, step: 45 deg)
+    bolt_ribs = turn(spin(rect(90 mm, 6.4 mm), count: 4, step: 45 deg), 22.5 deg)
+    pockets = band - pin_ribs - bolt_ribs
+  }
+  pockets = cut(pocket_plan, depth: 12.6 mm)
+  // why: 轴承座外壁留 4.8，THK 要求不小于 0.6 × 轴承宽
+  // 轴承段外壁减重口袋
+  sketch nose_plan on xy(64.6 mm) {
+    band = circle(d: od + 4 mm) - circle(d: 75.6 mm)
+    mount_ribs = spin(rect(90 mm, 9.6 mm), count: 4, step: 45 deg)
+    bolt_ribs = turn(spin(rect(90 mm, 6.8 mm), count: 4, step: 45 deg), 22.5 deg)
+    // 四处定位销孔留实
+    dowel_pads = turn(spin(rect(12 mm, 9 mm, center: [38 mm, 0]), count: 4), 11.25 deg)
+    pockets = band - mount_ribs - bolt_ribs - dowel_pads
+  }
+  nose_pockets = cut(nose_plan, depth: 7.7 mm)
+  pocket_corners = fillet(edges(pockets.walls, pockets.start + pockets.floor), 2 mm)
+  nose_corners = fillet(edges(nose_pockets.walls, nose_pockets.start), 2 mm)
+  // 8×M2.5 内六角螺钉（ISO 4762），通孔 ISO 273 精装配，沉孔 DIN 974-1
+  bolt_holes = hole(barrel.end, at: ring(center: [0, 0], d: 73.6 mm, count: 8, start: 22.5 deg), d: 2.7 mm, counterbore_d: 5 mm, counterbore_depth: 8 mm)
+  // 大腿安装孔 8×M4（ISO 262），配钢丝螺套
+  thigh_mount = hole(barrel.end, at: ring(center: [0, 0], d: 73 mm, count: 8), thread: "M4", depth: 8 mm)
+  // 大腿侧 4×Ø4 H7 定位销孔（ISO 8734），冲击时传扭
+  thigh_dowels = hole(barrel.end, at: ring(center: [0, 0], d: 73 mm, count: 4, start: 11.25 deg), d: 4 mm, depth: 6 mm)
+  // why: 齿圈外凸键的让位槽，脱胶时由它传扭；槽外到 Ø80 留 3.9
+  // 八个键槽，用 Ø4 R0.5 圆角立铣刀从后端面直插，侧隙 0.05 由固持胶填满
+  sketch key_plan on xy(41.4 mm) { slots = repeat(circle(d: 4 mm), at: ring(center: [0, 0], d: 68.2 mm, count: 8)) }
+  key_slots = cut(key_plan, depth: 9.3 mm, from: -9.3 mm)
+  // 槽底圆角 R0.5，用圆角立铣刀，避免尖角开裂
+  key_floors = fillet(edges(key_slots.walls, key_slots.start), 0.5 mm)
+  // 键槽口倒角 0.4，让开凸键根部圆角
+  key_mouths = chamfer(edges(key_slots.walls, gear_bore.walls), 0.4 mm)
+  rim_break = chamfer(edges(near: [0, 40 mm, 67 mm]), 0.2 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt = spin(place(origin: [36.8 mm * cos(22.5 deg), 36.8 mm * sin(22.5 deg), 59 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 8, about: z)
+  frame bearing_seat = place(origin: [0, 0, 57.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

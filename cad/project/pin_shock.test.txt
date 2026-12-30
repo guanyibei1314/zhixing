@@ -1,0 +1,52 @@
+{
+ "title": "行星销 4130 N，两端支撑",
+ "format": "5.161",
+ "target": 1.5,
+ "body": "pin2[0]",
+ "inputs": [
+  "1.15 * 280 N m / (4 * output_carrier.pin_r)",
+  "support_ring.t"
+ ],
+ "partMaterial": "100Cr6",
+ "madeFor": {
+  "loads": "source=dyhebmx2166136261;axis=z;parts=067zc,2,0 1oi2p,6,0 2saym,4,0 34kmh,1,0 3aq3n,8,0 3flwx,1,1 427he,1,0 5rywu,22,0 5v8qi,4,3 5vg0f,1,1 76lht,3,0 7mup5,1,0 9co51,1,0 9si0m,1,0 a6q4f,2,0 b2fxw,4,0 cghmx,1,0 ci4er,8,1 dnmgx,3,0 ea0h9,4,0 er48r,4,1 fqi2j,3,0 gs84q,1,0 h2ka9,24,0 hdxna,3,0 ho4lx,1,0 km708,1,0 kp6z4,1,0 ky45e,1,1 limqx,1,0 lnj4q,1,0 lx0ca,1,1 njw7t,2,0 pqfm7,1,1 q862e,1,1 qusya,1,0 r1dzp,1,0 s2wjm,1,1 so56d,2,0 tckyz,2,0 uojy0,1,1 vmiar,1,0 w1cbj,1,0 xhtwe,1,0 xoldu,1,0 xvx0h,1,0 ydgxq,14,1;3flwx:contact=-6,6,-6,-3 -6,6,-6,6 -4.7,19.3,-4.7,11;5v8qi:contact=-6,6,-6,-6,-6,-5.692,-5.692,6 -6,6,-6,-6,5.685,-5.685,6,6 -4.7,19.3,0,0,0,11,11,11;5vg0f:contact=-6,6,-6,6 -6,6,-6,6 -4.7,19.3,-3.2,19.3;ci4er:contact=-6,6,2.199,4.199 -6,6,5.082,6 -4.7,19.3,-4.7,-4.7;er48r:contact=-6,6,-6,6 -6,6,-6,6 -4.7,19.3,0.5,10.5;ky45e:contact=-6,6,-6,6 -6,6,-6,6 -4.7,19.3,-4.7,-0.25;lx0ca:contact=-6,6,-6,6 -6,6,-6,6 -4.7,19.3,-0.5,19.3;pqfm7:contact=-6,6,-6,6 -6,6,-6,6 -4.7,19.3,-4.7,-0.6;q862e:contact=-6,6,-6,6 -6,6,-6,6 -4.7,19.3,12.8,19.3;s2wjm:contact=-6,6,-6,6 -6,6,-6,6 -4.7,19.3,-0.6,11.4;uojy0:contact=-6,6,-6,6 -6,6,-6,6 -4.7,19.3,11.4,12.8;ydgxq:contact=-6,6,1.653,6 -6,6,-2.349,2.349 -4.7,19.3,-4.7,-4.7;5vg0f:material=7075-T6;q862e:material=100Cr6;lx0ca:material=7075-T6;pqfm7:material=7075-T6;s2wjm:material=31CrMoV9;ky45e:material=7075-T6;3flwx:material=18CrNiMo7-6;1.15 * 280 N m / (4 * output_carrier.pin_r) @ output_carrier.pin_r:mm1:19.5 @ 1.15*280000/(4*output_carrier.pin_r)=4128.205;support_ring.t @ support_ring.t:mm1:4.2 @ support_ring.t=4.2;pqfm7:layout=6400,0,-19.5,0,-16.2,12,12,24;5vg0f:layout=6400,0,-19.5,0,9.6,12,12,24;s2wjm:layout=5200,0,-19.5,0,5.4,12,12,24;lx0ca:layout=3480,0,-19.5,0,10.9,12,12,24;ky45e:layout=3480,0,-19.5,0,-2.5,12,12,24;er48r:layout=899,19.5,-19.5,0,5.5,12,12,24;5v8qi:layout=2770,19.5,-19.5,0,5.5,12,12,24;3flwx:layout=1090,0,-19.5,0,0.2,12,12,24;#=1sgqrmy",
+  "touches": "0=1;0:5vg0f=1;0:q862e=1;0:lx0ca=1;1=1;1:pqfm7=1;1:5vg0f=0.86;1:s2wjm=0.32;1:lx0ca=0.29;1:ky45e=1;1:3flwx=0.34;2=1;2:pqfm7=0.34;2:5vg0f=0.97;2:s2wjm=0.81;2:lx0ca=0.81;2:ky45e=0.35;2:er48r=0.72;2:5v8qi=0.75;2:3flwx=0.39",
+  "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=2975350709;yield=1700",
+  "answer": "source=dyhebmx2166136261;axis=z;solid=3147132088;strength=83627743;up=[0,1,0];asked=1605130390;seconds=4",
+  "edges": "1sdv00o=z -4.7~-0.25 -4.7~8.3 near min:-4.7 max:8.3;gqa2l5=none"
+ },
+ "partBox": [
+  [-6,-6,-4.7],
+  [6,6,19.3]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "压入输出架",
+   "faces": [
+    "neck convex [0,0,1] from [-4,-4,12.05] to [4,4,19.3] 0t7z-lpm3-285-@wsxu"
+   ]
+  },
+  {
+   "name": "后支撑环",
+   "faces": [
+    "hollow hole [0,0,1] from [-4.2,-4.2,-4.7] to [4.2,4.2,8.3] 0t7z-lpm3-314-@bzlu"
+   ],
+   "between": {
+    "z": ["-4.7 mm","-0.25 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "行星轮",
+   "faces": [
+    "body convex [0,0,1] from [-6,-6,-4.7] to [6,6,11.25] 0t7z-lpm3-314-@pmox"
+   ],
+   "through": [0,0,"4.68 mm"],
+   "force": [0,"4130 N",0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+c06_marks: PASS 
+c07_edge: PASS [(-2.87, 'J7'), (-2.87, 'J8'), (1.2, 'J2'), (1.2, 'J3'), (1.2, 'J4'), (1.7, 'J1')]
+   (3.89, 1.34, 'U1.44', '/BUCK_VCC', 'C31')
+   (3.13, 0.64, 'U5.13', '+3V3', 'C51')
+   (3.04, 0.63, 'U4.13', '+3V3', 'C48')
+   (2.96, 2.5, 'U1.2', '/VGLS', 'C25')
+   (2.92, 1.51, 'U4.14', '+3V3', 'C47')
+   (2.85, 0.74, 'U3.21', '/VDDA', 'C41')
+   (2.81, 0.81, 'U5.14', '+3V3', 'C50')
+   (2.8, 1.62, 'U3.1', '+3V3', 'C40')
+   (2.77, 0.62, 'U3.48', '+3V3', 'C37')
+   (2.71, 0.78, 'U1.40', '/DVDD', 'C26')
+   (2.22, 1.25, 'U1.43', 'VBUS', 'C33')
+   (2.03, 4.25, 'U1.4', '/CPH', 'C24')
+   (2.02, 2.96, 'U2.5', '+3V3', 'C36')
+   (2.02, 2.63, 'U2.1', '+5V', 'C35')
+   (1.98, 2.24, 'U1.7', '/VCP', 'C23')
+   (1.97, 0.61, 'U6.5', '+3V3', 'C53')
+   (1.97, 0.61, 'U6.3', '+5V', 'C52')
+   (1.87, 0.62, 'U3.23', '+3V3', 'C38')
+   (1.83, 3.54, 'U1.45', '/BUCK_BST', 'C32')
+   (1.8, 1.04, 'U3.20', '/VDDA', 'C42')
+   (1.8, 0.64, 'U3.35', '+3V3', 'C39')
+   (1.72, 0.67, 'U1.26', '+3V3', 'C30')
+   (0.93, 1.6, 'U1.5', 'VBUS', 'C27')
+c09_decoupling: PASS 
+c10_hardware: PASS washer r 2.98; nearest foreign copper 3.64
+c11_leftover: PASS 1768 segments, 718 vias
+c12_emc: PASS longest edge stretch 8.2 mm; worst layer change 4.4 mm (/GLB)
+c13_rules: PASS
+holes 728 sizes [0.2, 0.3, 0.991, 2.6, 2.9]
+  min hole                                 0.2  limit 0.15
+  hole to hole                             0.44  limit 0.2
+  outline dia                              72.0  limit None
+  B copper to edge                         0.3  limit 0.2
+  B island gap / ring / hole-copper        (0.154, 0.124, 0.28)  limit (0.15, 0.1, 0.2)
+  F copper to edge                         0.3  limit 0.2
+  F island gap / ring / hole-copper        (0.15, 0.124, 0.28)  limit (0.15, 0.1, 0.2)
+  In1 copper to edge                       0.3  limit 0.2
+  In1 island gap / ring / hole-copper      (0.166, 0.124, 0.28)  limit (0.15, 0.1, 0.2)
+  In2 copper to edge                       0.3  limit 0.2
+  In2 island gap / ring / hole-copper      (0.166, 0.124, 0.28)  limit (0.15, 0.1, 0.2)
+  In3 copper to edge                       0.3  limit 0.2
+  In3 island gap / ring / hole-copper      (0.154, 0.124, 0.28)  limit (0.15, 0.1, 0.2)
+  In4 copper to edge                       0.3  limit 0.2
+  In4 island gap / ring / hole-copper      (0.166, 0.124, 0.28)  limit (0.15, 0.1, 0.2)
+  In5 copper to edge                       0.3  limit 0.2
+  In5 island gap / ring / hole-copper      (0.15, 0.124, 0.28)  limit (0.15, 0.1, 0.2)
+  In6 copper to edge                       0.3  limit 0.2
+  In6 island gap / ring / hole-copper      (0.166, 0.124, 0.28)  limit (0.15, 0.1, 0.2)
+c05_dfm: PASS
+c08_thermal: FAIL 6 worst difference 0.30 (R31)
+   - R31 0402 [('PWMB', 0.1), ('GND', 0.4)]
+   - C34 0805 [('BUCK_COUT', 0.16), ('GND', 0.45)]
+   - C48 0402 [('+3V3', 0.15), ('GND', 0.42)]
+   - C53 0402 [('+3V3', 0.59), ('GND', 0.34)]
+   - C39 0402 [('+3V3', 0.41), ('GND', 0.29)]
+   - C52 0402 [('+5V', 0.38), ('GND', 0.42)]
+B    narrowest web: under 0.198   under 0.20: 5   under 0.15: 0
+      <0.198 at (17.29, -23.99) web
+      <0.198 at (-23.99, -15.06) web
+      <0.199 at (-22.30, 6.72) web
+      <0.200 at (0.34, 13.90) web
+F    narrowest web: under 0.194   under 0.20: 5   under 0.15: 0
+      <0.194 at (-12.47, 9.49) web
+      <0.195 at (6.04, -7.88) web
+      <0.198 at (17.68, 6.56) web
+      <0.200 at (15.13, -26.63) web
+In1  narrowest web: under 0.199   under 0.20: 4   under 0.15: 0
+      <0.199 at (-22.30, 6.72) web
+      <0.199 at (-21.69, -9.90) web
+      <0.199 at (-21.69, -8.70) web
+      <0.199 at (-4.68, 17.36) web
+In2  narrowest web: under 0.199   under 0.20: 1   under 0.15: 0
+      <0.199 at (-4.68, 17.36) web
+In3  narrowest web: under 0.199   under 0.20: 3   under 0.15: 0
+      <0.199 at (-22.30, 6.58) web
+      <0.199 at (-21.69, -9.90) web
+      <0.199 at (-21.69, -8.70) web
+In4  narrowest web: under 0.199   under 0.20: 4   under 0.15: 0
+      <0.199 at (-22.30, 6.72) web
+      <0.199 at (-21.69, -9.90) web
+      <0.199 at (-21.69, -8.70) web
+      <0.199 at (-4.68, 17.36) web
+In5  narrowest web: under 0.194   under 0.20: 7   under 0.15: 0
+      <0.194 at (-12.79, -26.43) web
+      <0.198 at (-17.41, 12.02) web
+      <0.198 at (15.39, -24.02) web
+      <0.199 at (-22.30, 6.72) web
+In6  narrowest web: under 0.199   under 0.20: 4   under 0.15: 0
+      <0.199 at (-22.30, 6.72) web
+      <0.199 at (-21.69, -9.90) web
+      <0.199 at (-21.69, -8.70) web
+      <0.199 at (-4.68, 17.36) web
+webs: PASS
+A high side: gate 60.1 mm, return 57.8 mm, area signed 33 / gross 33 mm2, L about 31 nH  layers {'B.Cu': 2.8, 'via': 2, 'In5.Cu': 55.2} | {'B.Cu': 1.5, 'via': 2, 'In5.Cu': 56.3}
+A low  side: gate 48.2 mm, return 47.2 mm, area signed 12 / gross 29 mm2, L about 30 nH  layers {'B.Cu': 3.4, 'via': 2, 'In5.Cu': 40.2} | {'B.Cu': 1.9, 'via': 3, 'In5.Cu': 41.2, 'In3.Cu': 4.1}
+A sense pair: 47.2 / 51.1 mm, area signed 22 / gross 22 mm2
+B high side: gate 42.0 mm, return 30.0 mm, area signed 18 / gross 20 mm2, L about 22 nH  layers {'B.Cu': 9.0, 'via': 2, 'In3.Cu': 30.9} | {'B.Cu': 6.5, 'via': 2, 'In3.Cu': 23.5}
+B low  side: gate 19.8 mm, return 15.3 mm, area signed 13 / gross 13 mm2, L about 14 nH  layers {'B.Cu': 5.6, 'via': 2, 'In3.Cu': 12.5} | {'B.Cu': 2.7, 'via': 2, 'In3.Cu': 12.6}
+B sense pair: 15.3 / 15.1 mm, area signed 8 / gross 8 mm2
+C high side: gate 24.2 mm, return 21.9 mm, area signed 12 / gross 13 mm2, L about 15 nH  layers {'B.Cu': 4.2, 'via': 2, 'In5.Cu': 17.9} | {'B.Cu': 2.7, 'via': 2, 'In5.Cu': 19.2}
+C low  side: gate 31.5 mm, return 25.1 mm, area signed 5 / gross 20 mm2, L about 19 nH  layers {'B.Cu': 4.4, 'via': 2, 'In5.Cu': 23.6} | {'B.Cu': 2.9, 'via': 2, 'In5.Cu': 22.2}
+C sense pair: 25.1 / 22.7 mm, area signed 11 / gross 11 mm2
+loops15: PASS

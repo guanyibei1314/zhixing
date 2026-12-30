@@ -1,0 +1,10 @@
+partdown 3
+part "一级行星轮" {
+  // 18CrNiMo7-6 渗碳磨齿；模数 0.5（ISO 54），精度 ISO 1328-1 6 级；内孔 Ø7 G6 配 K4×7×7 滚针（ISO 3030）
+  material "18CrNiMo7-6" (density: 7850 kg/m3)
+  color "#c2a14a"
+  made by "hob" then heat_treat then grind
+  sketch plan on xy { outline = (gear(29, module: 0.5 mm, shift: 0.025, backlash: 0.02 mm, arcs: true) & circle(d: 15.5 mm)) - circle(d: 7 mm) }
+  body = extrude(plan, 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "后隔板侧绝缘膜" {
+  // 3M 5413 聚酰亚胺胶带，总厚 0.07，介电强度 7000 V（ASTM D149）；过线口和测温头缺口处开孔
+  material "Polyimide" (density: 1420 kg/m3)
+  color "#d08a2a"
+  made by cut
+  sketch wall_plan on xy(12.81 mm) { outline = circle(r: 35.29 mm) - circle(r: 35.22 mm) - rect(8 mm, 4 mm, center: [0, 36.5 mm]) }
+  wall = extrude(wall_plan, 3 mm)
+  sketch disc_plan on xy(12.81 mm) {
+    ways = slot(from: [26 mm, 0], to: [31 mm, 0], width: 3.4 mm) + slot(from: [-26 mm, 0], to: [-31 mm, 0], width: 3.4 mm) + slot(from: [0, -26 mm], to: [0, -31 mm], width: 3.4 mm)
+    outline = circle(r: 35.29 mm) - circle(r: 27.5 mm) - ways - rect(8 mm, 4 mm, center: [0, 34.9 mm])
+  }
+  disc = extrude(disc_plan, 0.07 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

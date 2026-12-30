@@ -1,0 +1,16 @@
+partdown 3
+part "磁钢" {
+  // 烧结钕铁硼 N48SH（IEC 60404-8-1），22 片，交替充磁
+  material "NdFeB" (density: 7550 kg/m3)
+  color "#9aa3ab"
+  made by grind then coat
+  param pole_arc: ratio = 0.88 in 0.7..0.95 "极弧系数"
+  let half = 360 deg / 22 * pole_arc / 2
+  let ro = 26 mm
+  let ri = 23.2 mm
+  sketch plan on xy(16.2 mm) {
+    outline = path([ri * cos(half), -ri * sin(half)], line([ro * cos(half), -ro * sin(half)]), arc([ro * cos(half), ro * sin(half)], through: [ro, 0]), line([ri * cos(half), ri * sin(half)]), arc([ri * cos(half), -ri * sin(half)], through: [ri, 0]))
+  }
+  magnet = extrude(plan, 17 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

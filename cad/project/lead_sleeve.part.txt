@@ -1,0 +1,11 @@
+partdown 3
+part "电机引线绝缘套管" {
+  // 玻璃纤维硅橡胶套管（IEC 60684），内径 2.7、外径约 3.3，套在三相引线过线口处
+  material "Silicone glass sleeve" (density: 1500 kg/m3)
+  color "#e9e3d2"
+  bought
+  designation "IEC 60684 ID2.7 sleeve"
+  sketch plan on xy { outline = circle(d: 3.3 mm) - circle(d: 2.7 mm) }
+  body = extrude(plan, 4.3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

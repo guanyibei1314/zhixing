@@ -1,0 +1,53 @@
+# REVIEW ONLY - NOT FOR ORDER
+item,side,x min,x max,y min,y max,reason
+J1,cover,-7.8,7.8,-34.0,-24.0,supply leads: coat after soldering
+J6,cover,-3.8,3.8,5.2,9.8,spring-pin pads and guide holes
+J7,cover,-22.7,-12.4,-32.6,-23.6,connector: contacts and housing
+J8,cover,12.4,22.7,-32.6,-23.6,connector: contacts and housing
+Q1,cover,21.7,28.3,-6.6,-1.4,top face only: bare for the heat pad; leads and pad edges MUST be coated
+Q2,cover,21.7,28.3,0.4,5.6,top face only: bare for the heat pad; leads and pad edges MUST be coated
+Q3,cover,1.4,6.6,21.7,28.3,top face only: bare for the heat pad; leads and pad edges MUST be coated
+Q4,cover,-5.6,-0.4,21.7,28.3,top face only: bare for the heat pad; leads and pad edges MUST be coated
+Q5,cover,-28.3,-21.7,1.4,6.6,top face only: bare for the heat pad; leads and pad edges MUST be coated
+Q6,cover,-28.3,-21.7,-5.6,-0.4,top face only: bare for the heat pad; leads and pad edges MUST be coated
+J2,both,29.3,35.3,-3.6,2.4,phase wire pad: coat after soldering
+J3,both,-2.4,3.6,29.3,35.3,phase wire pad: coat after soldering
+J4,both,-35.3,-29.3,-2.4,3.6,phase wire pad: coat after soldering
+H1,both,23.0,29.0,-23.3,-17.3,screw and washer land
+H2,both,20.3,26.3,20.3,26.3,screw and washer land
+H3,both,-26.3,-20.3,20.3,26.3,screw and washer land
+H4,both,-29.0,-23.0,-23.3,-17.3,screw and washer land
+U4,motor,-2.9,2.9,-2.9,2.9,"magnetic encoder, keep face and 1 mm around clean"
+U5,motor,-2.8,2.9,-16.4,-10.7,"magnetic encoder, keep face and 1 mm around clean"
+J5,motor,-4.2,4.2,-31.9,-28.5,winding sensor leads: coat after soldering
+JP1,motor,8.0,11.0,-20.2,-18.1,solder jumper: mask until set
+JP2,motor,-14.5,-11.5,-29.6,-27.5,solder jumper: mask until set
+JP3,motor,17.9,20.0,-23.1,-20.1,solder jumper: mask until set
+TP13,motor,-23.8,-22.2,-4.3,-2.7,test pad
+TP7,motor,-6.2,-4.6,25.0,26.6,test pad
+TP24,motor,-27.1,-25.5,-2.5,-0.9,test pad
+TP17,motor,15.0,16.6,-27.2,-25.6,test pad
+TP5,motor,-4.7,-3.1,4.8,6.4,test pad
+TP28,motor,7.4,9.0,-12.4,-10.8,test pad
+TP6,motor,-12.1,-10.5,27.3,28.9,test pad
+TP27,motor,-15.8,-14.2,1.4,3.0,test pad
+TP3,motor,2.4,4.0,3.3,4.9,test pad
+TP26,motor,-7.5,-5.9,-13.4,-11.8,test pad
+TP20,motor,-9.6,-8.0,-12.0,-10.4,test pad
+TP16,motor,17.1,18.7,-25.9,-24.3,test pad
+TP23,motor,-10.7,-9.1,29.4,31.0,test pad
+TP25,motor,4.5,6.1,1.9,3.5,test pad
+TP21,motor,12.9,14.5,-28.6,-27.0,test pad
+TP15,motor,6.8,8.4,-17.0,-15.4,test pad
+TP14,motor,11.7,13.3,-11.2,-9.6,test pad
+TP9,motor,-12.9,-11.3,5.2,6.8,test pad
+TP22,motor,10.8,12.4,-27.2,-25.6,test pad
+TP1,motor,-2.3,-0.7,-5.2,-3.6,test pad
+TP19,motor,-5.0,-3.4,-14.6,-13.0,test pad
+TP8,motor,-16.1,-14.4,5.2,6.8,test pad
+TP2,motor,9.1,10.7,-13.5,-11.9,test pad
+TP18,motor,6.0,7.6,-0.1,1.6,test pad
+TP12,motor,-17.3,-15.7,2.9,4.5,test pad
+TP11,motor,-14.2,-12.6,2.9,4.5,test pad
+TP4,motor,-26.4,-24.8,-5.0,-3.4,test pad
+TP10,motor,-18.8,-17.2,5.0,6.5,test pad

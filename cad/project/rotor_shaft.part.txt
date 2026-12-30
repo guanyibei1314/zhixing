@@ -1,0 +1,21 @@
+partdown 3
+part "转子轴" {
+  // 18CrNiMo7-6 渗碳磨削；轴颈 Ø17 k5（ISO 286），与前孔齿顶圆同轴 Ø0.01（ISO 1101）
+  // why: 太阳轮拆成单独的齿轮轴，否则滚刀和砂轮没有退刀距离
+  material "18CrNiMo7-6" (density: 7850 kg/m3)
+  color "#8f98a0"
+  made by turn then heat_treat then grind then "wire cut"
+  // 轴颈，装两只 61803 和轮毂
+  sketch journal_plan on xy(10.8 mm) { outline = circle(d: 17 mm) }
+  journal = extrude(journal_plan, 14.9 mm)
+  // 后孔装磁环托架并减重
+  sketch hollow_plan on xy(16 mm) { outline = circle(d: 11 mm) }
+  hollow = cut(hollow_plan, depth: 6 mm)
+  // 前孔：与太阳轮相同的 17 齿内齿形，慢走丝线切割；齿顶圆 Ø9.875 H7 定心，齿侧间隙 0.02 用固持胶填满
+  sketch pinion_bore_plan on xy(25.7 mm) {
+    profile = gear(17, module: 0.5 mm, shift: 0.4, backlash: 0.02 mm, arcs: true) & circle(d: 9.875 mm)
+    outline = offset(profile, 0.01 mm)
+  }
+  pinion_bore = cut(pinion_bore_plan, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

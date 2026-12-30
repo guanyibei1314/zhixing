@@ -1,0 +1,23 @@
+partdown 3
+part "轴承锁紧螺母" {
+  // 42CrMo4 调质；内螺纹 M50×0.75 6H（DIN 13-4、ISO 965-1），画成小径孔 Ø49.25
+  // why: 原压环的螺钉在轴承内侧，压环会翘到输出架上；螺母只碰轴承内圈，拧紧力全部压在内圈上
+  material "42CrMo4" (density: 7850 kg/m3, modulus: 206 GPa, yield: 900 MPa)
+  color "#7f8a94"
+  made by turn then thread then mill then grind
+  // 接触面 Ø53.4，不超过 THK 给的 ds 最大 53.5
+  sketch face_plan on xy(65.4 mm) { outline = circle(d: 53.4 mm) - circle(d: 49.25 mm) }
+  face = extrude(face_plan, 1.6 mm)
+  // 外缘让开 0.2，铣六个扳手槽
+  sketch lug_plan on xy(65.6 mm) {
+    band = circle(d: 57 mm) - circle(d: 49.25 mm)
+    slots = spin(rect(2.6 mm, 4 mm, center: [28.5 mm, 0]), count: 6)
+    outline = band - slots
+  }
+  lugs = extrude(lug_plan, 1.4 mm)
+  // 防松销的半孔，拧紧后和轴颈一起铣；深 1.2，离轴承内圈 0.4
+  sketch lock_plan on xy(67 mm) { holes = repeat(circle(d: 1.5 mm), at: ring(center: [0, 0], d: 49.25 mm, count: 2, start: 30 deg)) }
+  lock_holes = cut(lock_plan, depth: 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_pin = spin(place(origin: [24.625 mm * cos(30 deg), 24.625 mm * sin(30 deg), 65.8 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 2, about: z)
+}

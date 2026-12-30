@@ -1,0 +1,12 @@
+partdown 3
+part "转子编码磁环" {
+  // 径向 4 极（2 对极）磁环 ID18/OD22×2，必须正弦充磁，随转子转
+  // why: 单对极磁环在轴心有磁场，会干扰输出编码器；4 极在轴心抵消
+  material "NdFeB" (density: 7550 kg/m3)
+  color "#4a5560"
+  bought
+  designation "OD22 ID18 x 2, 2 pole pairs, sinusoidal"
+  sketch plan on xy(7.8 mm) { outline = circle(d: 22 mm) - circle(d: 18 mm) }
+  magnet = extrude(plan, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

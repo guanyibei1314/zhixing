@@ -1,0 +1,41 @@
+REVIEW ONLY - NOT FOR ORDER
+knee_drive rev B3 - fabrication and assembly note. Nothing has been built or measured; all values are design values.
+
+BOARD
+- 8 layers, outline dia. 72.0 mm +/-0.2, finished thickness 1.6 mm +/-10 %.
+- COPPER, STATED EXPLICITLY: OUTER layers L1 and L8 = 2 oz (0.070 mm) finished. INNER layers L2-L7 = 1 oz (0.035 mm nominal).
+  Do NOT use the 0.5 oz inner default.
+- Build: JLC081621-7628 (standard, 1.6 mm), read on https://jlcpcb.com/pcb-impedance-calculator on 2026-12-29 with 8 layers / 1.6 / inner 1 oz / outer 2 oz:
+  L1 0.070 | 7628 0.203 | L2 | core 0.200 | L3 | 2x1080 0.138 | L4 | core 0.200 | L5 | 2x1080 0.138 | L6 | core 0.200 | L7 | 7628 0.203 | L8 0.070
+  That page lists finished inner copper as 0.030 mm (sum 1.602 mm). The CAD file carries the nominal 0.035 mm (sum 1.632 mm). The fab's build governs.
+  No impedance control requested.
+- Finish: ENIG (the capabilities page excludes HASL from 6 layers up). Mask green, silk white.
+- Vias: ALL 0.45/0.2 and 0.6/0.3 mm vias resin filled and copper capped. 22 of them are in thermal pads (9 under U1, 9 under U3, 4 under U6).
+- Acceptance: IPC-6012 class 2. Electrical test 100 %.
+- Smallest features measured in these Gerbers: spacing 0.150 mm, copper web 0.19 mm, hole 0.20 mm, via ring 0.125 mm nominal, hole to other copper 0.28 mm.
+
+DO NOT ORDER until the fab has said YES IN WRITING to both:
+  (1) 0.45 mm / 0.20 mm vias (ring 0.125 mm) on 2 oz outer copper;
+  (2) this build: 8 layers, 1.6 mm, 2 oz outer and 1 oz inner copper.
+  下单前必须拿到工厂对以上两条的书面同意。
+
+QUESTION TO THE FAB
+  EN: Your capabilities page asks an annular ring of 0.254 mm or more for plated holes on 2 oz multilayer boards. Does that rule also apply to
+      vias of 0.45 mm diameter / 0.20 mm hole (ring 0.125 mm) on 2 oz outer copper, or only to component holes? Please confirm you accept these vias,
+      and that you build 8 layers, 1.6 mm, with 2 oz outer and 1 oz inner copper.
+  CN: 贵司能力页写明 2 oz 多层板有铜孔焊环须 >=0.254 mm。该条是否也适用于外层 2 oz 上的 0.45/0.20 mm 过孔（焊环 0.125 mm），还是只针对插件孔？
+      请书面确认可以接受这种过孔、8 层 1.6 mm 外 2 oz 内 1 oz 的结构可以生产，并确认全部过孔树脂塞孔 + 电镀盖帽。
+
+ASSEMBLY
+- Two-sided SMT, 161 fitted parts. DNP lines stay empty. 
+- PLACEMENT ROTATIONS MUST BE CHECKED part by part in the assembler's preview before release; first U1, U3-U7, D1-D8, Q1-Q6.
+- J1-J4: hand soldered, solid copper, use a preheater. J5: sensor leads by hand.
+- R52, R53 (phase A gates): 3.3 ohm, Vishay RCS04023R30FKED. Order spares 4.7 ohm, Vishay RCS04024R70FKED.
+  R54-R57: 0 ohm.
+
+CONFORMAL COATING (required, not optional)
+- Coat both sides after cleaning, test and wire soldering, with an IPC-CC-830 type material.
+  Reason: exposed 48 V pins at U1 are only 0.25 mm apart; the project table asks 0.5 mm uncoated at 51-100 V (value second hand).
+- KEEP FREE: both encoders U4 and U5, J1-J4 (coat after the wires are soldered), J5 likewise, J6, J7, J8, all test pads TP1-TP28,
+  solder jumpers JP1-JP3 until set, screw lands H1-H4, and the TOP FACES of Q1-Q6 (heat pad contact). Leads of Q1-Q6 must be coated.
+- Drawing: knee_drive_coating_REVIEW_ONLY.pdf, coordinates in knee_drive_coating_REVIEW_ONLY.csv.

@@ -1,0 +1,13 @@
+partdown 3
+part "绕组测温头 NTC 10k" {
+  // TDK B57861S0103F040：头部 Ø2.41 × 6.5，AWG 30 PTFE 引线长 50，类别温度 -55…155 °C
+  // rough: 引线未画
+  material "Epoxy" (density: 1500 kg/m3)
+  color "#c0392b"
+  bought
+  designation "TDK B57861S0103F040"
+  mass 0.1 g
+  sketch half on xz { outline = path([-3.25 mm, 0], line([3.25 mm, 0]), line([3.25 mm, 0.6 mm]), line([2.65 mm, 1.2 mm]), line([-2.65 mm, 1.2 mm]), line([-3.25 mm, 0.6 mm])) }
+  head = revolve(half, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

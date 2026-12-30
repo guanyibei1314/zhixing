@@ -1,0 +1,60 @@
+partdown 3
+part "驱动控制板" {
+  // 8 层板 Ø72×1.6；布线与间距按 IPC-2221 / IPC-2152，验收 IPC-A-610，见电路说明
+  // rough: 只画外形和主要器件，器件质量并入总质量
+  material "FR-4" (density: 1850 kg/m3)
+  color "#1f6b4a"
+  made by "PCB fabrication"
+  mass 24 g
+  param od = 72 mm in 60..76 mm "板外径"
+  param t = 1.6 mm in 1..2 mm "板厚"
+  sketch plan on xy(5.2 mm) { outline = circle(d: od) }
+  board = extrude(plan, t)
+  let mx = 33 mm * sin(52 deg)
+  let my = 33 mm * cos(52 deg)
+  let nx = 33 mm * sin(45 deg)
+  mounts = hole(board.top, at: [[mx, my], [-mx, my], [nx, -nx], [-nx, -nx]], d: 2.9 mm)
+  phase_holes = hole(board.top, at: [[-32.3 mm, 0.6 mm], [-0.6 mm, -32.3 mm], [32.3 mm, -0.6 mm]], d: 2.6 mm)
+  // 电源线焊盘（后盖侧）
+  sketch land_plan on board.bottom {
+    plus = rect(5.5 mm, 9 mm, center: [4.6 mm, -29 mm])
+    minus = rect(5.5 mm, 9 mm, center: [-4.6 mm, -29 mm])
+  }
+  lands = extrude(land_plan, 0.07 mm)
+  color lands "#c98a3a"
+  // 主控、栅极驱动、CAN FD 收发器与两只编码器芯片（电机侧）
+  sketch chip_plan on board.top {
+    mcu = rect(7 mm, 7 mm, center: [16.95 mm, 15.05 mm])
+    driver = rect(7 mm, 7 mm, center: [11.45 mm, -16.05 mm])
+    can = rect(3 mm, 3 mm, center: [-14 mm, 14.5 mm])
+    out_encoder = rect(3 mm, 3 mm)
+    rotor_encoder = rect(3 mm, 3 mm, center: [0, 13.6 mm])
+  }
+  chips = extrude(chip_plan, 0.9 mm)
+  // 停机与门 U7、测温钳位 D6 和 D7；位置取自布线文件
+  sketch small_plan on board.top {
+    stop_gate = rect(6.4 mm, 5 mm, center: [6.4 mm, 24.1 mm])
+    clamp_1 = rect(3 mm, 3 mm, center: [20.4 mm, 22.5 mm])
+    clamp_2 = rect(3 mm, 3 mm, center: [28.1 mm, 9.5 mm])
+  }
+  small_parts = extrude(small_plan, 1.2 mm)
+  color small_parts "#22282d"
+  // 浪涌管 D1（后盖侧，SMC 封装），高度按 2.62 画，须量样件
+  sketch tvs_plan on board.bottom { tvs = rect(8.1 mm, 6.2 mm, center: [-11.5 mm, -17.5 mm]) }
+  tvs_body = extrude(tvs_plan, 2.62 mm)
+  color tvs_body "#22282d"
+  // 电感 L1 在 180°、r 18.5，高 3.0；位置取自布线文件
+  sketch choke_plan on board.top { choke = rect(6 mm, 6 mm, center: [-1 mm, -18.5 mm], corner: 0.8 mm) }
+  choke = extrude(choke_plan, 3 mm)
+  // 电容 C28、C29，约 230°，高 2.3
+  sketch bulk_plan on board.top {
+    c28 = rect(3.2 mm, 2.5 mm, center: [23.8 mm, -17.6 mm])
+    c29 = rect(3.2 mm, 2.5 mm, center: [23.9 mm, -13.35 mm])
+  }
+  bulk_caps = extrude(bulk_plan, 2.3 mm)
+  color bulk_caps "#b79a6b"
+  color chips "#22282d"
+  color choke "#555d64"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame can_seats = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(32 deg), sin(32 deg), 0]), count: 2, step: -64 deg, about: z)
+}

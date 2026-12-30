@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>膝关节驱动板分层图</title>
+<meta name="claude:search" content="八层圆形电路板的逐层查看器。可以切换 L1 到 L8 的铜皮和走线，叠加装好元器件的样子，放大、翻面，并看两面的三维效果图。深绿底色，按网络上色。类似 PCB 图层查看器、Gerber 查看器。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0b2a22;--pl:#061a15;--ink:#f1f6f3;--dim:#a9c4ba;--gold:#f5d523;--ln:#2a5447}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Barlow","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:700}h2{font-size:clamp(24px,3vw,34px);line-height:1.15;font-weight:700}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px;align-items:center}
+.top p{margin-top:14px;color:var(--dim);max-width:34em}
+@media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section class="band top"><div class="in">
+<div><h1>8 层板，直径 72&nbsp;mm</h1><p>B3 版，厚 1.6 mm。装 161 个器件，两面都有。外层铜 2 oz，内层铜 1 oz。图是按设计文件渲染的，不是实物照片。</p></div>
+<img src="img/B1.webp" alt="装好元器件的后盖侧三维效果图">
+</div></section>
+<style>
+.vw{background:var(--pl)}
+.g{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.ly{display:grid;gap:4px}.ly button{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;text-align:left;background:none;border:1px solid var(--ln);border-radius:4px;padding:6px 10px;line-height:1.3}
+.ly b{font-size:20px}.ly small{display:block;color:var(--dim);font-size:13px}.ly .cu{border-left:8px solid var(--c)}
+.ly button[aria-pressed=true]{background:var(--gold);color:#14231e;border-color:var(--gold)}.ly button[aria-pressed=true] small{color:#3a3a12}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+.bar button{background:none;border:1px solid var(--ln);border-radius:4px;padding:4px 14px}.bar button[aria-pressed=true]{background:var(--ink);color:#0b2a22}
+.bar label{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-height:44px}.bar input{flex:1;accent-color:var(--gold);height:44px}
+.pt{overflow:auto;aspect-ratio:1;max-height:86vh;width:min(100%,86vh);margin:auto;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.bd{position:relative;aspect-ratio:1;width:100%;border-radius:50%;background:#0a221c}
+.bd img{position:absolute;inset:0;width:100%;height:100%;max-width:none}.bd.f .m{transform:scaleX(-1)}
+.bd i{position:absolute;transform:translate(-50%,-50%);font:600 13px/1 "Barlow",sans-serif;background:#04120ed9;color:#fff;padding:3px 5px;border-radius:3px;pointer-events:none}
+.ds{min-height:5em;margin-top:14px;max-width:44em}.ds h3{font-size:20px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-2px}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr);gap:16px}.vb{order:-1}.ly{grid-template-columns:repeat(4,minmax(0,1fr))}.ly button{grid-template-columns:1fr;gap:0;padding:6px 8px;align-content:start}}
+</style>
+<section class="band vw"><div class="in"><h2>逐层看走线</h2>
+<div class="g"><div class="ly" id="ly"></div>
+<div class="vb"><div class="bar"><button id="sd" aria-pressed="false">从电机侧看</button><button id="po" aria-pressed="true">铺铜</button><button id="lb" aria-pressed="false">器件名</button><button id="zo">放大 1×</button>
+<label for="op">叠加元器件<input id="op" type="range" min="0" max="100" value="0"></label></div>
+<div class="pt" id="pt" tabindex="0" aria-label="电路板图，放大后可以拖动"><div class="bd" id="bd"><img class="m" id="ip" alt=""><img class="m" id="it" alt=""><img id="ia" alt=""></div></div>
+<div class="ds" id="ds" aria-live="polite"></div>
+<div class="key" id="key"></div></div></div></div></section>
+<style>.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:22px}.two h3{font-size:20px;margin-top:14px}.two p{color:var(--dim)}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.nt{color:var(--dim);margin-top:32px;max-width:60em;font-size:15px}</style>
+<section class="band"><div class="in"><h2>装上元器件以后</h2><div class="two">
+<div><img src="img/A1.webp" alt="后盖侧正视图"><h3>后盖侧</h3><p>6 只功率管、39 只母线电容、3 只检流电阻、浪涌管和两个 CAN 插座。功率管隔着导热垫贴后盖散热。</p></div>
+<div><img src="img/A2.webp" alt="电机侧正视图"><h3>电机侧</h3><p>主控 U3、栅极驱动 U1、CAN 收发 U6、停机逻辑门 U7，还有两只编码器：中心的 U4 看输出轴，U5 看转子。</p></div>
+<div><img src="img/B2.webp" alt="电机侧三维效果图"><h3>电机侧斜看</h3><p>最高的是电感 L1，约 2.8 mm。</p></div>
+<div><h3>图里没有画的</h3><p>48 V 引线、三相线和测温线，它们装配时手工焊。敷形涂覆也没有画。</p><h3>空着的焊盘</h3><p>预留位，按设计不焊：两只母线电容、三组相线吸收电路和一只 CAN 共模电感。</p></div></div>
+<p class="nt">元器件用 KiCad 官方封装模型，实物的颜色和印字会不同。电感、检流电阻和三种芯片（主控、编码器、CAN 收发）用的是相同外形的简化或近似模型。电路板还没有制作，下单前仍要工厂书面确认过孔和铜厚。</p></div></section>
+<script>{
+const $=i=>document.getElementById(i),G='#4a806e',R='#ff5648',Y='#f7d12e',O='#ff9638',W='#ecf2ef';
+const L=[
+['L1','功率','后盖侧 · 2 oz',O,'48 V、三相输出和接地的大块铜都在这层，功率管和母线电容也焊在这层。走线约 292 mm，43 个网络。'],
+['L2','接地','1 oz',G,'整层接地，给 L1 的大电流提供最近的回流路径。没有走线，只有过孔穿过。'],
+['L3','48 V','1 oz',R,'整层 48 V，把输入焊盘连到三相功率管。没有走线。'],
+['L4','信号','1 oz',W,'B 相栅极、测温、停机和调试信号，约 513 mm，29 个网络。空处铺地。'],
+['L5','3.3 V','1 oz',Y,'整层 3.3 V，供主控、编码器和 CAN。没有走线。'],
+['L6','信号','1 oz',W,'走线最多的一层，约 919 mm，44 个网络。A 相和 C 相栅极线、检流线和 CAN 线都成对走在这层。空处铺地。'],
+['L7','接地','1 oz',G,'第二个完整接地层，隔开上面的信号和电机侧的芯片。没有走线。'],
+['L8','逻辑','电机侧 · 2 oz',G,'主控、栅极驱动、编码器和 CAN 芯片焊在这层，约 690 mm 走线，92 个网络。空处铺地。']];
+const N={Q2:[84.72,54.17,0],J4:[5.14,50.83,0],Q4:[45.83,84.72,0],J2:[94.86,49.17,0],Q5:[15.28,55.56,0],J6:[50,60.42,0],J7:[25.54,10.92,0],Q3:[55.56,84.72,0],Q1:[84.72,44.44,0],J3:[50.83,94.86,0],R5:[26.04,45.83,0],Q6:[15.28,45.83,0],R3:[73.96,54.17,0],J1:[50,9.72,0],J8:[74.46,10.92,0],D1:[66,25.69,0],R4:[45.83,73.96,0],U5:[50.07,31.44,1],U3:[26.46,29.36,1],U2:[65.97,71.65,1],J5:[50,8.06,1],U1:[34.1,72.55,1],U4:[49.74,50,1],Y1:[31.39,39.7,1],U6:[69.18,29.86,1],U7:[41.11,16.43,1],L1:[51.39,75.69,1]};
+let k=0,back=false,pour=true,lab=false,z=1;
+$('ly').innerHTML=L.map((l,i)=>`<button class="cu" id="b${i}" style="--c:${l[3]}" data-i="${i}"><b>${l[0]}</b><span>${l[1]}<small>${l[2]}</small></span></button>`).join('');
+$('key').innerHTML=[['接地',G],['48 V',R],['三相输出',O],['栅极',"#ff70ce"],['电流采样','#54d4ff'],['CAN','#7892ff'],['其他电源',Y],['其他信号',W]].map(([t,c])=>`<span style="--c:${c}">${t}</span>`).join('');
+const tag=()=>{document.querySelectorAll('#bd i').forEach(e=>e.remove());if(!lab)return;for(const[n,[x,y,s]]of Object.entries(N))if(s==(back?1:0)){const e=document.createElement('i');e.textContent=n;e.style.left=(back?100-x:x)+'%';e.style.top=y+'%';$('bd').append(e)}};
+const show=()=>{const l=L[k];$('ip').src=`img/L${k+1}p.webp`;$('it').src=`img/L${k+1}t.webp`;$('it').alt=`${l[0]} ${l[1]}层走线图`;$('ip').hidden=!pour;$('ia').src=back?'img/A2.webp':'img/A1.webp';$('ia').alt=$('op').value>0?'叠加的元器件':'';$('ia').style.opacity=$('op').value/100;$('bd').classList.toggle('f',back);$('bd').style.width=z*100+'%';
+$('ds').innerHTML=`<h3>${l[0]} ${l[1]}</h3><p>${l[4]}</p>`;L.forEach((_,i)=>$('b'+i).setAttribute('aria-pressed',i==k));$('sd').setAttribute('aria-pressed',back);$('po').setAttribute('aria-pressed',pour);$('lb').setAttribute('aria-pressed',lab);$('zo').textContent=`放大 ${z}×`;tag()};
+$('ly').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.i;show()}};
+$('sd').onclick=()=>{back=!back;show()};$('po').onclick=()=>{pour=!pour;show()};$('lb').onclick=()=>{lab=!lab;show()};
+$('op').oninput=()=>$('ia').style.opacity=$('op').value/100;
+$('zo').onclick=()=>{const p=$('pt'),o=z,cx=(p.scrollLeft+p.clientWidth/2)/o,cy=(p.scrollTop+p.clientHeight/2)/o;z=z==4?1:z*2;show();p.scrollTo(cx*z-p.clientWidth/2,cy*z-p.clientHeight/2)};
+let d=null;$('pt').onpointerdown=e=>{if(e.pointerType=='mouse')d=[e.clientX,e.clientY]};addEventListener('pointermove',e=>{if(d){$('pt').scrollBy(d[0]-e.clientX,d[1]-e.clientY);d=[e.clientX,e.clientY]}});addEventListener('pointerup',()=>d=null);$('pt').ondragstart=e=>e.preventDefault();
+k=5;show();
+}</script></body></html>

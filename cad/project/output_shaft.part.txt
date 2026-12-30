@@ -1,0 +1,10 @@
+partdown 3
+part "输出编码轴" {
+  // Ø3 h6 光轴（ISO 286），固定在输出架中心，后端粘磁片
+  material "304 stainless"
+  color "#dfe3e6"
+  made by turn then grind
+  sketch plan on xy(11.2 mm) { outline = circle(d: 3 mm) }
+  shaft = extrude(plan, 49.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

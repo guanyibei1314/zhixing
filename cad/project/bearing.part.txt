@@ -1,0 +1,25 @@
+partdown 3
+part "深沟球轴承" {
+  // 深沟球轴承，外形尺寸按 ISO 15 尺寸系列 18 / 06，公差 ISO 492 普通级；内部简化
+  // rough: 钢球和保持架用密封盖代替
+  material "100Cr6" (density: 7810 kg/m3)
+  color "#d9dee2"
+  bought
+  designation "ISO 15 {bore:mm}x{od:mm}x{width:mm}"
+  param bore = 17 mm in 3..60 mm "内径"
+  param od = 26 mm in 6..90 mm "外径"
+  param width = 5 mm in 2..14 mm "宽度"
+  param weight = 8 g in 0.5..200 g "质量"
+  mass weight
+  let h = (od - bore) / 2
+  sketch plan on xy { outline = circle(d: od) - circle(d: bore) }
+  body = extrude(plan, width)
+  // 密封盖凹槽
+  sketch seal_plan on body.top { outline = circle(d: od - 0.55 * h) - circle(d: bore + 0.55 * h) }
+  seal = cut(seal_plan, depth: 0.35 mm)
+  sketch seal_back_plan on body.bottom { outline = circle(d: od - 0.55 * h) - circle(d: bore + 0.55 * h) }
+  seal_back = cut(seal_back_plan, depth: 0.35 mm)
+  color seal.floor "#3c5a78"
+  color seal_back.floor "#3c5a78"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

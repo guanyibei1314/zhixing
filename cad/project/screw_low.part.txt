@@ -1,0 +1,19 @@
+partdown 3
+part "梅花槽低圆柱头螺钉" {
+  // 外形 ISO 14580，08.8 级（供应商等级，头部减载，如 Bossard BN 4850）；螺纹画成光杆
+  material "Alloy steel" (density: 7850 kg/m3)
+  color "#5b636b"
+  bought
+  designation "ISO 14580 M{d:mm} x {length:mm} 08.8"
+  param d = 2.5 mm in 2..6 mm "螺纹直径"
+  param length = 25 mm in 3..40 mm "长度"
+  param head_d = 4.5 mm in 3.8..10 mm "头部直径"
+  param head_h = 1.85 mm in 1.5..5 mm "头部高"
+  sketch shank_plan on xy(-length) { outline = circle(d: d) }
+  shank = extrude(shank_plan, length)
+  sketch head_plan on xy { outline = circle(d: head_d) }
+  head = extrude(head_plan, head_h)
+  sketch key_plan on head.top { star = spin(circle(d: head_d * 0.17, center: [head_d * 0.17, 0]), count: 6) + circle(d: head_d * 0.36) }
+  socket = cut(key_plan, depth: 0.9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

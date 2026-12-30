@@ -1,0 +1,12 @@
+partdown 3
+part "机壳侧绝缘膜" {
+  // 3M 5413 聚酰亚胺胶带，总厚 0.07，介电强度 7000 V（ASTM D149）；贴在台肩内壁和中隔板上
+  material "Polyimide" (density: 1420 kg/m3)
+  color "#d08a2a"
+  made by cut
+  sketch wall_plan on xy(33.4 mm) { outline = circle(r: 34.89 mm) - circle(r: 34.82 mm) }
+  wall = extrude(wall_plan, 3.59 mm)
+  sketch disc_plan on xy(36.92 mm) { outline = circle(r: 34.89 mm) - circle(r: 27.5 mm) }
+  disc = extrude(disc_plan, 0.07 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "后支撑环" {
+  // 7075-T6；销孔 Ø12 P7、圆柱销孔 Ø4 H6（ISO 286），都和输出架夹在一起加工，两件打配对号，不互换
+  // 基准：端面 s44.1 贴立柱，四只 Ø4 圆柱销定位；环不碰机壳，四周留 0.7 以上
+  // why: 取消 6706 后空出的长度全部用来加厚环，行星销歪斜从约 2.8 降到 2.1 mrad（估算）
+  material "7075-T6"
+  color "#b9c0c7"
+  made by machine then coat
+  param t = 4.2 mm in 2..4.4 mm "圆盘厚"
+  let rear = 44.1 mm - t
+  sketch disc_plan on xy(rear) { outline = circle(d: 59 mm) }
+  disc = extrude(disc_plan, t)
+  // 行星轮轴向止推凸台
+  sketch pad_plan on xy(44 mm) { pads = repeat(circle(d: 18.5 mm) - circle(d: 12 mm), at: ring(center: [0, 0], d: 39 mm, count: 4)) }
+  pads = extrude(pad_plan, 0.35 mm)
+  sketch pin_plan on xy(44.35 mm) { pins = repeat(circle(d: 12 mm), at: ring(center: [0, 0], d: 39 mm, count: 4)) }
+  pin_holes = cut(pin_plan, depth: t + 0.25 mm)
+  // 圆柱销孔，传立柱与环之间的侧向力
+  sketch dowel_plan on xy(44.1 mm) { holes = repeat(circle(d: 4 mm), at: ring(center: [0, 0], d: 53 mm, count: 4, start: 39.25 deg)) }
+  dowel_holes = cut(dowel_plan, depth: t)
+  // 4×M2.5 沉头螺钉（ISO 14581），通孔 ISO 273，沉孔 ISO 15065；只压紧，不定位；沉孔外缘留 1.0
+  sketch screw_plan on xy(44.1 mm) { holes = repeat(circle(d: 2.9 mm), at: ring(center: [0, 0], d: 51.8 mm, count: 4, start: 51.75 deg)) }
+  screw_holes = cut(screw_plan, depth: t)
+  screw_heads = chamfer(edges(disc.start, screw_holes.walls), 1.15 mm)
+  // 二级太阳轮从这里穿过
+  bore = hole(disc.start, at: [0, 0], d: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel = spin(place(origin: [26.5 mm * cos(39.25 deg), 26.5 mm * sin(39.25 deg), 40 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame screw = spin(place(origin: [25.9 mm * cos(51.75 deg), 25.9 mm * sin(51.75 deg), rear], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+}

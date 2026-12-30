@@ -1,0 +1,11 @@
+partdown 3
+part "输出编码磁片" {
+  // 径向充磁磁片 Ø4×2.0，N35；传感器处约 63 mT，在 MA600A 的 20–80 mT 线性区内
+  material "NdFeB" (density: 7550 kg/m3)
+  color "#4a5560"
+  bought
+  designation "D4 x 2 N35 diametric"
+  sketch plan on xy(9.2 mm) { outline = circle(d: 4 mm) }
+  magnet = extrude(plan, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
